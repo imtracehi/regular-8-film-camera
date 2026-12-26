@@ -57,7 +57,7 @@ The prints are drawn around parts you buy, so buy those first and measure them. 
 ### Measure your film spool
 
 - Measure the hole and the flange.
-- The spindles are drawn for a 8 mm hole, and the spools for a 50.8 mm flange.
+- The spindles are drawn for an 8 mm hole, and the spools for a 50.8 mm flange.
 - If yours differ, set those sizes first.
 
 ### Measure the battery mount
@@ -90,7 +90,7 @@ The prints are drawn around parts you buy, so buy those first and measure them. 
 
 Print settings for every part are in [Printing](printing.md). These are the parts that need more than taking off the bed.
 
-### Print the jet intake in two colors
+### Print the turbine bezel in two colors
 
 - Flat side down, at 0.12 mm layers, with no supports.
 - Start in red. Set a pause or a filament change at 1.44 mm, and carry on in silver for the blades and the lip.
