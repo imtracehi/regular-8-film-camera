@@ -4,9 +4,11 @@
 
 ![The camera from the front](docs/images/hero.jpg)
 
-**Watch it move:** the features, the exploded view and the film mechanism at work, in 1 min 42 s.
+**See it move:** the features, the exploded view and the film mechanism at work, in 1 min 42 s.
 
-[![Moving preview of the overview video. Tap to play it.](docs/video/preview.webp)](docs/video/regular-8-overview.mp4)
+[![Moving preview of the overview video](docs/video/preview.webp)](docs/video/README.md)
+
+Tap it to watch the whole thing, or [download the video with sound](docs/video/regular-8-overview.mp4?raw=true) (1080p, 26 MB).
 
 It shoots Regular 8 (Double 8) film at a steady 18, 24 or 30 frames a second, takes C-mount lenses, and runs on an ordinary Sony NP-F battery. You look straight through the lens, with no electronics in the finder. A 1950s jet-age shell goes around it.
 

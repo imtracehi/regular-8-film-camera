@@ -1,8 +1,10 @@
 # The video
 
-[![Moving preview of the video](preview.webp)](regular-8-overview.mp4)
+![The whole video, without sound](whole-video-silent.webp)
 
-**[Play the full video](regular-8-overview.mp4)** (1 min 42 s, 1080p, with sound)
+That's the whole video without sound, at a smaller size. It starts by itself, and may take a moment to load.
+
+**[Download the full video](regular-8-overview.mp4?raw=true)**: 1 min 42 s, 1080p, with music and sound, 26 MB. GitHub can't play it on the page.
 
 It shows, in order:
 
