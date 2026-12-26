@@ -6,3 +6,5 @@
 *.uf2 binary
 *.step text eol=lf linguist-generated
 hardware/source/** linguist-documentation
+*.mp4 binary
+*.webp binary
