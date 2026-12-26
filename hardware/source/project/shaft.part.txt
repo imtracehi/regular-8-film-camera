@@ -1,0 +1,10 @@
+partdown 3
+part "Shutter shaft" {
+  material "304 stainless"
+  color "#b9bdc2"
+  bought
+  designation "ISO 2338 dowel pin 4 x 26 mm, steel"
+  sketch plan on xz(-3.8 mm) { pin = circle(d: 4 mm) }
+  pin = extrude(plan, 26 mm)
+  frame axle = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+}

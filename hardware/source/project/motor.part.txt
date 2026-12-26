@@ -1,0 +1,24 @@
+partdown 3
+part "Film motor, NEMA 8 stepper" {
+  material "1018 steel"
+  color "#8b8e92"
+  bought
+  designation "NEMA 8 stepper motor 8HS11-0204S, 20 x 20 x 27.3 mm, 1.8 degrees, 0.2 A, 4 mm D shaft 10 mm long"
+  mass 60 g
+  // Drawn in the camera's own axes, behind the bulkhead, with its shaft toward the lens.
+  sketch body_plan on xz(3.5 mm) { body = rect(20 mm, 20 mm, center: [-34.74 mm, -11.39 mm], corner: 2 mm) }
+  body = extrude(body_plan, 27.3 mm, down: true)
+  sketch band_plan on xz(-5.5 mm) { band = rect(30 mm, 30 mm, center: [-34.74 mm, -11.39 mm]) - rect(19.2 mm, 19.2 mm, center: [-34.74 mm, -11.39 mm], corner: 1.6 mm) }
+  laminations = cut(band_plan, depth: 16 mm)
+  sketch register_plan on xz(3.4 mm) { register = circle(d: 15 mm, center: [-34.74 mm, -11.39 mm]) }
+  register = extrude(register_plan, 1.6 mm)
+  sketch shaft_plan on xz(3.4 mm) { shaft = circle(d: 4 mm, center: [-34.74 mm, -11.39 mm]) }
+  shaft = extrude(shaft_plan, 10.1 mm)
+  // Its flat, 7 long. The pulley's grub screw bears on this.
+  sketch flat_plan on xz(13.6 mm) { flat = rect(6 mm, 2 mm, center: [-34.74 mm, -8.89 mm]) }
+  shaft_flat = cut(flat_plan, depth: 7.1 mm)
+  sketch tap_plan on xz(3.5 mm) { taps = repeat(circle(d: 1.6 mm), at: grid(center: [-34.74 mm, -11.39 mm], count: [2, 2], step: [16 mm, 16 mm])) }
+  taps = cut(tap_plan, depth: 4 mm)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame shaft_line = place(origin: [-34.74 mm, 0, -11.39 mm], z: [0, 1, 0], x: [0, 0, 1])
+}

@@ -1,0 +1,218 @@
+partdown 3
+part "Film body" {
+  material "PETG"
+  color "#f4e6c4"
+  made by print(walls: 5, infill: 100, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+
+  param supply_z: length = 28 mm in 27..29 mm "Height of the supply spool"
+  param takeup_z: length = -29 mm in -30..-28 mm "Height of the take-up spool"
+  param spool_y: length = 44 mm in 43..46 mm "Spools behind the film plane"
+  use skin = part("shape.part")
+
+  // The bulkhead closes the shutter space and carries the film gate. It prints face down.
+  sketch bulkhead_plan on xz(3.5 mm) { outline = rect(120 mm, 128 mm, center: [-5 mm, 0.5 mm]) }
+  bulkhead = extrude(bulkhead_plan, 5.3 mm)
+
+  // The film chamber: a block hollowed from the door side. Its round back follows the two spools.
+  sketch block_plan on yz(-13 mm) { side = rect(84 mm, 128 mm, center: [38 mm, 0.5 mm]) }
+  block = extrude(block_plan, 32 mm)
+  // The next line gives both of them the pebble's skin.
+  trim = cut(import: skin, outside: true)
+  // One ring round the tail. The door and the cover change color there.
+  use tail_ring = part("streamline.part")
+  tail_line = cut(import: tail_ring)
+  sketch low_room_plan on yz(19 mm) { room = path([-3.5 mm, 9.7 mm], line([-3.5 mm, takeup_z - 26.6 mm]), line([spool_y, takeup_z - 26.6 mm]), arc([spool_y + 26.6 mm, takeup_z], radius: 26.6 mm, way: ccw), line([spool_y + 26.6 mm, 9.7 mm])) }
+  low_room = cut(low_room_plan, depth: 29.5 mm)
+  sketch high_room_plan on yz(19 mm) { room = path([-3.5 mm, 8 mm], line([spool_y + 26.6 mm, 8 mm]), line([spool_y + 26.6 mm, supply_z]), arc([spool_y, supply_z + 26.6 mm], radius: 26.6 mm, way: ccw), line([-3.5 mm, supply_z + 26.6 mm])) }
+  high_room = cut(high_room_plan, depth: 27 mm)
+
+  // The flat seat under the battery deck, which runs on over the round back.
+  sketch seat_plan on yz(-13 mm) { seat = polygon([[-8.8 mm, 55.5 mm], [44 mm, 55.5 mm], [52 mm, 54.6 mm], [60 mm, 50.5 mm], [68.7 mm, 45 mm], [68.7 mm, 61 mm], [-8.8 mm, 61 mm]]) }
+  battery_seat = extrude(seat_plan, 32 mm)
+  sketch saddle_plan on xy(90 mm) { saddle = rect(50 mm, 90 mm, center: [0, 32 mm]) }
+  saddle = cut(saddle_plan, depth: 29 mm)
+
+  // The shutter turns in this shallow round recess.
+  sketch shutter_plan on xz(8.8 mm) { swing = circle(r: 32.4 mm, center: [-3.415 mm, -27 mm]) }
+  shutter_recess = cut(shutter_plan, depth: 3.3 mm)
+  // The gate and the claw arm reach through here.
+  sketch window_plan on xz(8.8 mm) { arm = circle(r: 11.4 mm, center: [-3.415 mm, -27 mm]) + rect(20 mm, 36 mm, center: [0.5 mm, -2.8 mm]) }
+  gate_window = cut(window_plan, depth: 6 mm)
+  // The claw swings a little into the wall here. The blister on the far side keeps light out.
+  sketch blister_plan on xz(3.6 mm) { blister = rect(3.4 mm, 28 mm, center: [-14.5 mm, -27 mm], corner: 1 mm) }
+  blister = extrude(blister_plan, 6.2 mm, down: true)
+  sketch notch_plan on xz(3.7 mm) { notch = circle(r: 11.4 mm, center: [-3.415 mm, -27 mm]) }
+  arm_notch = cut(notch_plan, depth: 4.7 mm)
+  // Room for the back of the optics block, and a hole for the finder tube's nose.
+  sketch optics_plan on xz(8.8 mm) { room = rect(50.8 mm, 15.4 mm, center: [-14.98 mm, 10.34 mm], corner: 1.5 mm, turn: 145.4 deg) }
+  optics_room = cut(optics_plan, depth: 2 mm)
+  sketch finder_plan on xz(8.8 mm) { nose = circle(d: 16 mm, center: [-28.81 mm, 19.88 mm]) }
+  finder_hole = cut(finder_plan, depth: 6 mm)
+  sketch finder_head_plan on xz(8.8 mm) { heads = repeat(circle(d: 6.4 mm), at: [[-39.91 mm, 24.48 mm], [-23.41 mm, 30.58 mm]]) }
+  finder_heads = cut(finder_head_plan, depth: 3.3 mm)
+  sketch finder_bolt_plan on xz(8.8 mm) { bolts = repeat(circle(d: 3.3 mm), at: [[-39.91 mm, 24.48 mm], [-23.41 mm, 30.58 mm]]) }
+  finder_bolts = cut(finder_bolt_plan, depth: 6 mm)
+  // The film motor bolts to the back of the bulkhead, clear of the shutter's sweep. Its shaft reaches forward to the belt.
+  let motor_x = -34.74 mm
+  let motor_z = -11.39 mm
+  sketch motor_seat_plan on xz(3.5 mm) { register = circle(d: 15.3 mm, center: [motor_x, motor_z]) }
+  motor_register = cut(motor_seat_plan, depth: 1.8 mm, from: -1.8 mm)
+  sketch motor_shaft_plan on xz(8.8 mm) { shaft = circle(d: 8 mm, center: [motor_x, motor_z]) }
+  motor_shaft_hole = cut(motor_shaft_plan, depth: 6 mm)
+  sketch motor_head_plan on xz(8.8 mm) { heads = repeat(circle(d: 4.4 mm), at: grid(center: [motor_x, motor_z], count: [2, 2], step: [16 mm, 16 mm])) }
+  motor_heads = cut(motor_head_plan, depth: 3.3 mm)
+  sketch motor_bolt_plan on xz(8.8 mm) { bolts = repeat(circle(d: 2.4 mm), at: grid(center: [motor_x, motor_z], count: [2, 2], step: [16 mm, 16 mm])) }
+  motor_bolts = cut(motor_bolt_plan, depth: 6 mm)
+  // why: safety. Nothing but its current setting kept the film motor from overheating. A small heat cutout slides into this pocket from behind, and lies flat on the motor's underside. It cuts the motor's power if the case gets too hot.
+  // rough: cutouts differ. Set these two sizes to yours, sleeve included.
+  param cutout_wide: length = 8.2 mm in 7..10 mm "Heat cutout's width"
+  param cutout_thick: length = 4 mm in 3..4.8 mm "Heat cutout's thickness"
+  let motor_low = motor_z - 10 mm
+  let pocket_low = motor_low - cutout_thick - 0.8 mm
+  let pocket_half = cutout_wide / 2 + 0.3 mm
+  sketch pocket_plan on xz(4 mm) { pocket = polygon([[motor_x - pocket_half - 1.8 mm, motor_low - 0.4 mm], [motor_x - pocket_half - 1.8 mm, pocket_low - 2 mm], [motor_x + pocket_half + 1.8 mm, pocket_low - 2 mm], [motor_x + pocket_half + 1.8 mm, motor_low - 0.4 mm], [motor_x + pocket_half, motor_low - 0.4 mm], [motor_x + pocket_half, pocket_low], [motor_x - pocket_half, pocket_low], [motor_x - pocket_half, motor_low - 0.4 mm]]) }
+  cutout_pocket = extrude(pocket_plan, 20.5 mm, down: true)
+  // This low lip at the open end keeps the cutout and its felt from sliding out.
+  sketch lip_plan on yz(motor_x - pocket_half - 0.5 mm) { lip = polygon([[14.6 mm, pocket_low - 0.5 mm], [15.6 mm, pocket_low + 0.5 mm], [16.5 mm, pocket_low + 0.5 mm], [16.5 mm, pocket_low - 0.5 mm]]) }
+  cutout_lip = extrude(lip_plan, 2 * pocket_half + 1 mm)
+  // The way through for the shutter sensor's three wires, under a bent hood.
+  // why: the electronics side is never quite dark, since daylight creeps in round the eyepiece and buttons. This was a plain open hole from there to the dark room behind the lens, so light could reach the film.
+  param sensor_wires: length = 4.4 mm in 3.6..4.6 mm "Tunnel for the sensor's wires"
+  wire_hood = tube(along: [[-41 mm, -5 mm, 6 mm], [-41 mm, -0.4 mm, 6 mm], [-35.3 mm, -0.4 mm, 3.2 mm]], d: sensor_wires + 2.8 mm, bend: 4 mm)
+  wire_way = cut(along: [[-41 mm, -10 mm, 6 mm], [-41 mm, -0.4 mm, 6 mm], [-31 mm, -0.4 mm, 1.088 mm]], d: sensor_wires, bend: 4 mm)
+  // The film light's two wires come through here, straight from the hub to the electronics side.
+  sketch light_wire_plan on xz(8.8 mm) { hole = circle(d: 4.2 mm, center: [-26.2 mm, 52.2 mm]) }
+  light_wire_way = cut(light_wire_plan, depth: 6 mm)
+
+  // Threaded inserts for the four long front screws.
+  sketch insert_plan on xz(8.8 mm) { inserts = repeat(circle(d: 4.1 mm), at: [[-24 mm, 35 mm], [24 mm, 35 mm], [39.3 mm, -25.5 mm], [-39.3 mm, -25.5 mm]]) }
+  clamp_inserts = cut(insert_plan, depth: 4.4 mm)
+
+  // Two tabs that the electronics cover screws to, from below.
+  sketch tab_plan on yz(-20 mm) { tabs = rect(16 mm, 5 mm, center: [8 mm, -57.7 mm]) + rect(12 mm, 5 mm, center: [42.5 mm, -57.7 mm]) }
+  cover_tabs = extrude(tab_plan, 9.4 mm)
+  sketch tab_low_plan on xy(-55.9 mm) { holes = repeat(circle(d: 4.1 mm), at: [[-17 mm, 8 mm], [-17 mm, 44 mm]]) }
+  tab_low_inserts = cut(tab_low_plan, depth: 4.8 mm)
+
+  // why: asked for: no plug, and for a battery mount that is wired from its underside and covers the hole. The mount's hollow bottom sits on this deck. It prints standing up with the body, so it needs no supports.
+  param deck: length = 4 mm in 3.6..6 mm "Thickness of the battery deck"
+  sketch deck_plan on xz(8.8 mm) { deck = polygon([[-24.5 mm, 61 mm], [24.5 mm, 61 mm], [29 mm, 63 mm], [29 mm, 61 mm + deck], [-29 mm, 61 mm + deck], [-29 mm, 63 mm]]) }
+  battery_shelf = extrude(deck_plan, 90.8 mm, down: true)
+  // Its back corners are round, like the mount's.
+  sketch deck_round_plan on xy(80 mm) { outline = rect(58 mm, 100 mm, center: [0, 32 mm], corner: [0, 0, 7 mm, 7 mm]) }
+  deck_corners = cut(deck_round_plan, depth: 19.2 mm, outside: true)
+  // The deck's wings stand on the front wall, and its tail on the round back.
+  sketch root_plan on xz(8.8 mm) { root = rect(47 mm, 8 mm, center: [0, 58 mm]) }
+  deck_root = extrude(root_plan, 5.3 mm, down: true)
+  sketch tail_plan on yz(-13 mm) { tail = path([60 mm, 61.5 mm], line([60 mm, 50 mm]), line([68.7 mm, 45 mm]), arc([80.4 mm, 61.5 mm], radius: 24 mm, way: cw)) }
+  deck_tail = extrude(tail_plan, 30.4 mm)
+  // Four screws go up through the deck into the brass threads in the mount's corners. Their heads sit flush in these wells, so the cover and the door pass below.
+  // rough: measured off photos, to about 1 mm. The holes have 0.7 mm to spare all round. Measure yours, and set these two sizes.
+  param mount_wide: length = 43.4 mm in 41..46 mm "Battery mount's screws, side to side"
+  param mount_long: length = 69.5 mm in 67..72 mm "Battery mount's screws, front to back"
+  let mount_screws = [[-mount_wide / 2, 2.2 mm], [mount_wide / 2, 2.2 mm], [-mount_wide / 2, 2.2 mm + mount_long], [mount_wide / 2, 2.2 mm + mount_long]]
+  sketch mount_hole_plan on xy(61 mm + deck) { holes = repeat(circle(d: 4.4 mm), at: mount_screws) }
+  mount_screw_holes = cut(mount_hole_plan, depth: deck + 0.4 mm)
+  sketch mount_well_plan on xy(59 mm + deck) { wells = repeat(circle(d: 7.4 mm), at: mount_screws) }
+  mount_wells = cut(mount_well_plan, depth: deck)
+  // why: safety. The battery's two wires come straight down through this post into the electronics side. It reaches below the cover's roof, so the cover can't pinch them ahead of the fuse.
+  param wire_d: length = 2.6 mm in 2..3.4 mm "Thickness of each battery wire"
+  sketch post_plan on xy(61.5 mm) { post = polygon([[-12.5 mm, 3.5 mm], [-20.2 mm, 11.2 mm], [-20.2 mm, 21 mm], [-12.5 mm, 21 mm]]) }
+  wire_post = extrude(post_plan, 9.5 mm, down: true)
+  // This ridge under the deck holds the cover's top edge, so the cover needs no screws there. Its lip hooks behind the ridge.
+  sketch ridge_plan on xz(3.6 mm) { ridge = rect(2 mm, 3 mm, center: [-16.5 mm, 61 mm]) }
+  cover_ridge = extrude(ridge_plan, 69.6 mm, down: true)
+  // The hole for the battery's two wires, cut last so nothing stands in it.
+  sketch wire_plan on xy(61 mm + deck) { wires = slot(from: [-16.9 mm, 15.85 mm - wire_d / 2], to: [-16.9 mm, 16.15 mm + wire_d / 2], width: wire_d + 0.6 mm) }
+  wire_hole = cut(wire_plan, depth: deck + 9.5 mm)
+  // Both of its rims are rounded off, so no edge can cut into a wire.
+  wire_rims = chamfer(edges(wire_hole.walls, battery_shelf) + edges(wire_hole.walls, wire_post.end), 0.7 mm)
+
+  // A clip for the main fuse's holder, right under the roof. It grows from the wall on a slope, so it needs little support.
+  // rough: holders differ. Set the size to yours.
+  param fuse_d: length = 12 mm in 10..13 mm "Fuse holder diameter"
+  let clip_r = fuse_d / 2 + 0.1 mm
+  let clip_z = 46.7 mm - clip_r
+  sketch clip_plan on xy(48.6 mm) { clip = polygon([[-12 mm, 24 mm], [-17.7 mm - clip_r, 29.7 mm + clip_r], [-17.7 mm - clip_r, 45 mm], [-12 mm, 45 mm]]) }
+  fuse_clip = extrude(clip_plan, 2 * clip_r + 3.8 mm, down: true)
+  sketch clip_bore_plan on xz(-23 mm) { bore = circle(r: clip_r, center: [-14.7 mm - clip_r, clip_z]) }
+  clip_bore = cut(clip_bore_plan, depth: 23 mm)
+
+  // why: asked for: the tripod mount in the bottom of the body. A steel T-nut drops in from inside, right under the lens. Its wide flange pulls against the thick floor.
+  param mount_y: length = 14 mm in 13.5..15 mm "Tripod mount behind the film plane"
+  sketch mount_plan on xy(-55.6 mm) { barrel = circle(d: 8.2 mm, center: [0, mount_y]) }
+  mount_hole = cut(mount_plan, depth: 12 mm)
+  sketch flange_plan on xy(-55.6 mm) { flange = circle(d: 19.6 mm, center: [0, mount_y]) }
+  mount_flange = cut(flange_plan, depth: 1.6 mm)
+
+  // A gusset stiffens the corner where the front meets the floor, since a knock on the lens works hardest there.
+  sketch gusset_plan on yz(-11 mm) { gusset = polygon([[-4 mm, -56 mm], [4 mm, -56 mm], [4 mm, -52.5 mm], [0.5 mm, -42.6 mm], [-4 mm, -42.6 mm]]) }
+  gusset = extrude(gusset_plan, 27.2 mm)
+  sketch edge_plan on yz(16.7 mm) { rib = polygon([[-4 mm, -56 mm], [7 mm, -56 mm], [7 mm, -47 mm], [0.5 mm, -22 mm], [-4 mm, -22 mm]]) }
+  edge_rib = extrude(edge_plan, 2.3 mm)
+
+  // The door's hook turns into this pocket in the front wall.
+  param latch_y: length = 17.5 mm in 17..19 mm "Latch key behind the film plane"
+  sketch catch_plan on yz(36.9 mm) { catch = circle(r: 25.5 mm, center: [latch_y, 0]) & rect(8 mm, 34 mm, center: [-7 mm, -13.1 mm]) }
+  latch_catch = cut(catch_plan, depth: 8.6 mm)
+  // The door hinge: two knuckles that grow from the thick back wall, with room between them for the door's.
+  sketch hinge_room_plan on xy(24.5 mm) { room = circle(r: 3.95 mm, center: [19 mm, 81 mm]) }
+  hinge_room = cut(hinge_room_plan, depth: 49 mm)
+  sketch knuckle_plan on xy(22 mm) { knuckle = circle(d: 6.9 mm, center: [19 mm, 81 mm]) + polygon([[10.1 mm, 76.98 mm], [16.56 mm, 83.44 mm], [19 mm, 81 mm], [17 mm, 75.6 mm], [14 mm, 74 mm], [10.1 mm, 74 mm]]) }
+  high_knuckle = extrude(knuckle_plan, 11 mm, down: true)
+  sketch low_knuckle_plan on xy(-11 mm) { knuckle = circle(d: 6.9 mm, center: [19 mm, 81 mm]) + polygon([[10.1 mm, 76.98 mm], [16.56 mm, 83.44 mm], [19 mm, 81 mm], [17 mm, 75.6 mm], [14 mm, 74 mm], [10.1 mm, 74 mm]]) }
+  low_knuckle = extrude(low_knuckle_plan, 11 mm, down: true)
+  // An M3 screw is the hinge pin. It goes in from below, since the battery deck is above. It turns freely in the lower holes, and bites in the highest one.
+  sketch pin_plan on xy(-10 mm) { pin = circle(d: 3.2 mm, center: [19 mm, 81 mm]) }
+  pin_hole = cut(pin_plan, depth: 14 mm)
+  sketch pin_tap_plan on xy(20 mm) { tap = circle(d: 2.6 mm, center: [19 mm, 81 mm]) }
+  pin_tap = cut(pin_tap_plan, depth: 10 mm)
+
+  // The supply spindle turns on this fixed post.
+  sketch axle_plan on yz(-9 mm) { axle = circle(d: 5.4 mm, center: [spool_y, supply_z]) }
+  supply_post = extrude(axle_plan, 13 mm)
+  post_tip = chamfer(edges(supply_post.end), 0.6 mm)
+  // The take-up motor's shaft, and its two screws with sunk heads.
+  sketch motor_plan on yz(-10.5 mm) { holes = circle(d: 4.4 mm, center: [spool_y, takeup_z]) + repeat(circle(d: 1.8 mm), at: [[spool_y, takeup_z - 4.5 mm], [spool_y, takeup_z + 4.5 mm]]) }
+  motor_holes = cut(motor_plan, depth: 4 mm)
+  sketch sink_low on yz(-10.45 mm) { sinks = repeat(circle(d: 3.5 mm), at: [[spool_y, takeup_z - 4.5 mm], [spool_y, takeup_z + 4.5 mm]]) }
+  motor_sinks = cut(sink_low, depth: 0.95 mm, draft: 41 deg)
+
+  // Pivots for the two sprung roller arms.
+  sketch low_pivot_plan on yz(-10.6 mm) { boss = circle(d: 7 mm, center: [19.5 mm, -13 mm]) }
+  low_pivot = extrude(low_pivot_plan, 2.6 mm)
+  sketch pivot_plan on yz(-7.9 mm) { holes = repeat(circle(d: 3.2 mm), at: [[19.5 mm, -13 mm], [19.5 mm, 13 mm]]) }
+  pivot_holes = cut(pivot_plan, depth: 6 mm)
+
+  // Four standoffs on the far side carry the circuit board, a standard 30 x 70 mm one.
+  sketch board_post_plan on yz(-12.9 mm) { posts = repeat(circle(d: 6 mm), at: [[3.5 mm, -20.3 mm], [69.5 mm, -20.3 mm], [3.5 mm, 5.7 mm], [69.5 mm, 5.7 mm]]) }
+  board_posts = extrude(board_post_plan, 5 mm, down: true)
+  sketch board_tap_plan on yz(-12 mm) { holes = repeat(circle(d: 1.7 mm), at: [[3.5 mm, -20.3 mm], [69.5 mm, -20.3 mm], [3.5 mm, 5.7 mm], [69.5 mm, 5.7 mm]]) }
+  board_taps = cut(board_tap_plan, depth: 6 mm)
+
+  // Four equal screws hold the film gate. The lower two stop short of the shutter's recess.
+  sketch gate_screw_plan on xz(8.8 mm) { holes = repeat(circle(d: 2.6 mm), at: [[-5 mm, 17.2 mm], [13 mm, 17.2 mm]]) }
+  gate_taps = cut(gate_screw_plan, depth: 5.4 mm)
+  sketch gate_low_plan on xz(5.6 mm) { holes = repeat(circle(d: 2.6 mm), at: [[13.2 mm, -20 mm], [13.2 mm, -37.3 mm]]) }
+  gate_low_taps = cut(gate_low_plan, depth: 2.2 mm)
+
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame hinge = place(origin: [19 mm, 81 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_pin = place(origin: [19 mm, 81 mm, -22 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame supply_axle = place(origin: [-8 mm, spool_y, supply_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame takeup_axle = place(origin: [-10.5 mm, spool_y, takeup_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame low_arm = place(origin: [-8 mm, 19.5 mm, -13 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame high_arm = place(origin: [-8 mm, 19.5 mm, 13 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame mount = place(origin: [0, mount_y, -55.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame battery_deck = place(origin: [0, -8.3 mm, 61 mm + deck], z: [0, 0, 1])
+  frame mount_a = place(origin: [-mount_wide / 2, 2.2 mm, 59 mm + deck], z: [0, 0, -1], x: [1, 0, 0])
+  frame mount_b = place(origin: [mount_wide / 2, 2.2 mm, 59 mm + deck], z: [0, 0, -1], x: [1, 0, 0])
+  frame mount_c = place(origin: [-mount_wide / 2, 2.2 mm + mount_long, 59 mm + deck], z: [0, 0, -1], x: [1, 0, 0])
+  frame mount_d = place(origin: [mount_wide / 2, 2.2 mm + mount_long, 59 mm + deck], z: [0, 0, -1], x: [1, 0, 0])
+  frame finder_a = place(origin: [-39.91 mm, -5.5 mm, 24.48 mm], z: [0, -1, 0])
+  frame finder_b = place(origin: [-23.41 mm, -5.5 mm, 30.58 mm], z: [0, -1, 0])
+  frame cutout_seat = place(origin: [motor_x, -3.2 mm, motor_low], z: [0, 0, -1], x: [0, 1, 0])
+  frame fuse_seat = place(origin: [-14.7 mm - clip_r, 44 mm, clip_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -8.8 mm, 0], z: [0, -1, 0])
+}

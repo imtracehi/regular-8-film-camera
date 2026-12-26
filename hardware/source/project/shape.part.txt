@@ -1,0 +1,23 @@
+partdown 3
+part "Body shape" {
+  material "PETG"
+  // why: the camera was too boxy, so one smooth pebble now gives every outside part its curve. Each printed shell is trimmed to this shape, so their skins meet flush.
+  param inset: length = 0 in 0..6 mm "How far inside the skin"
+
+  // why: wanted: the lens and battery centered, so the left and right sides mirror each other about x 0.
+  // One oval slice at each place from front to back: where it lies, its left, right, top and bottom, and how square it is.
+  let along = [-24.5, -24.1, -22.63, -19.75, -15.8, -11.1, -6, 5, 17, 30, 44, 53.37, 62.02, 69.27, 74.56, 77.26, 78]
+  let lefts = [-40 mm, -41.87 mm, -43.95 mm, -46.02 mm, -47.63 mm, -48.65 mm, -49 mm, -49.3 mm, -49.6 mm, -49.6 mm, -49.6 mm, -49 mm, -47.23 mm, -44.44 mm, -40.84 mm, -37.24 mm, -34 mm]
+  let rights = [40 mm, 41.87 mm, 43.95 mm, 46.02 mm, 47.63 mm, 48.65 mm, 49 mm, 49.3 mm, 49.6 mm, 49.6 mm, 49.6 mm, 49 mm, 47.23 mm, 44.44 mm, 40.84 mm, 37.24 mm, 34 mm]
+  let tops = [40 mm, 44.43 mm, 49.34 mm, 54.25 mm, 58.06 mm, 60.47 mm, 61.3 mm, 61.8 mm, 62.2 mm, 62.4 mm, 62.2 mm, 60.99 mm, 57.46 mm, 51.88 mm, 44.68 mm, 37.49 mm, 31 mm]
+  let bottoms = [-46 mm, -50.05 mm, -54.55 mm, -59.05 mm, -62.54 mm, -64.74 mm, -65.5 mm, -65.6 mm, -65.6 mm, -65.6 mm, -65.6 mm, -64.38 mm, -60.8 mm, -55.14 mm, -47.85 mm, -40.57 mm, -34 mm]
+  let square = [0.3, 0.37, 0.44, 0.51, 0.57, 0.61, 0.62, 0.63, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65]
+  let shrink = 1 mm - inset / 51.25
+  let slices = plot(i, from: 0, to: 16, count: 17, at: plot(t, from: 0, to: 360, count: 41, at: [
+    (lefts[i] + rights[i]) / 2 + ((rights[i] - lefts[i]) / 2 - inset) * cos(t * 1 deg) * (1 - square[i] + square[i] / sqrt(sqrt(cos(t * 1 deg) * cos(t * 1 deg) * cos(t * 1 deg) * cos(t * 1 deg) + sin(t * 1 deg) * sin(t * 1 deg) * sin(t * 1 deg) * sin(t * 1 deg)))),
+    26.75 mm + (along[i] - 26.75) * shrink,
+    (tops[i] + bottoms[i]) / 2 + ((tops[i] - bottoms[i]) / 2 - inset) * sin(t * 1 deg) * (1 - square[i] + square[i] / sqrt(sqrt(cos(t * 1 deg) * cos(t * 1 deg) * cos(t * 1 deg) * cos(t * 1 deg) + sin(t * 1 deg) * sin(t * 1 deg) * sin(t * 1 deg) * sin(t * 1 deg))))
+  ]))
+  pebble = sew([slices])
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

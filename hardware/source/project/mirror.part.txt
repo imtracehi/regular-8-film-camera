@@ -1,0 +1,10 @@
+partdown 3
+part "Finder mirror" {
+  material "Glass" (density: 0.00251 g/mm3)
+  color "#c9dbe2"
+  bought
+  designation "First-surface mirror, 12.7 x 12.7 mm, 1.6 mm thick (Edmund Optics 69-244)"
+  sketch plan on xy(-6.35 mm) { mirror = polygon([[30.65 mm, -17.1 mm], [39.63 mm, -8.12 mm], [40.761 mm, -9.251 mm], [31.781 mm, -18.231 mm]]) }
+  mirror = extrude(plan, 12.7 mm)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

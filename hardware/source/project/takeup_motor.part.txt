@@ -1,0 +1,15 @@
+partdown 3
+part "Take-up gear motor N20" {
+  material "360 brass"
+  color "#b08d3e"
+  bought
+  designation "N20 gear motor, 6 V, 180 to 200 rpm, 3 mm D shaft (Pololu 75:1 LP micro metal gearmotor)"
+  mass 10 g
+  // Shaft along x, gearbox face at the origin.
+  sketch box_plan on yz { box = rect(10 mm, 12 mm) }
+  gearbox = extrude(box_plan, 9 mm, down: true)
+  sketch can_plan on yz(-9 mm) { can = circle(d: 12 mm) & rect(10 mm, 12 mm) }
+  can = extrude(can_plan, 17 mm, down: true)
+  color can.sides "#c4c7cb"
+  frame face = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

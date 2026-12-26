@@ -1,0 +1,10 @@
+partdown 3
+part "Hub streaks" {
+  material "PETG"
+  // Seven streaks that pour over the hub, like the nose of a 1930s express train. They are cut out of it, and run on, less deep, over the light.
+  param deep: length = 1.1 mm in 0.3..2 mm "Depth"
+  use core = part("cowl.part", inset: deep)
+  sketch streak_plan on xz { streaks = repeat(rect(1.7 mm, 42 mm, center: [0, 83 mm]), at: row(from: [-16.5 mm, 0], to: [16.5 mm, 0], count: 7)) }
+  streaks = extrude(streak_plan, 34 mm)
+  inside = cut(import: core)
+}

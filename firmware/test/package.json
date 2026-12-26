@@ -1,0 +1,7 @@
+{
+  "name": "regular-8-camera-tests",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node run.mjs all" },
+  "dependencies": { "rp2040js": "1.4.4" }
+}

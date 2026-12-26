@@ -1,0 +1,18 @@
+partdown 3
+part "Film door's felt" {
+  material "Felt" (density: 0.0003 g/mm3)
+  color "#201f1f"
+  bought
+  designation "Black self-adhesive felt, {felt:mm} mm thick, cut into a strip 4 mm wide and about 36 cm long"
+  // why: asked for: a groove for the door's felt. This strip fills it. It is drawn as the shut door squeezes it.
+  param felt: length = 1 mm in 0.8..1.5 mm "Thickness of the felt"
+  sketch face_plan on yz(19 mm) {
+    big = path([-2.9 mm, -59.3 mm], line([44 mm, -59.3 mm]), arc([74.3 mm, -29 mm], radius: 30.3 mm, way: ccw), line([74.3 mm, 28 mm]), arc([44 mm, 58.3 mm], radius: 30.3 mm, way: ccw), line([-2.9 mm, 58.3 mm]))
+    small = path([-4 mm, -55.2 mm], line([44 mm, -55.2 mm]), arc([70.2 mm, -29 mm], radius: 26.2 mm, way: ccw), line([70.2 mm, 28 mm]), arc([44 mm, 54.2 mm], radius: 26.2 mm, way: ccw), line([-4 mm, 54.2 mm]))
+    strip = big - small
+  }
+  face_strip = extrude(face_plan, felt * 0.7)
+  sketch front_plan on xz(3.5 mm) { strip = rect(3.8 mm, 117.6 mm, center: [21.9 mm, -0.5 mm]) + rect(4.7 mm, 4.1 mm, center: [21.35 mm, 56.25 mm]) + rect(4.7 mm, 4.1 mm, center: [21.35 mm, -57.25 mm]) }
+  front_strip = extrude(front_plan, felt * 0.7, down: true)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

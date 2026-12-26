@@ -1,0 +1,16 @@
+partdown 3
+part "Finder tube" {
+  material "PETG"
+  color "#3a3835"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // It bolts to the back of the film body's front wall. Its nose reaches through to the mirror and holds the relay lens.
+  sketch half on xy { half = polygon([[6.35 mm, -6.9 mm], [6.35 mm, -2.15 mm], [5.4 mm, -1.65 mm], [5.4 mm, -1.1 mm], [7.6 mm, 1.9 mm], [7.6 mm, 42.5 mm], [11.25 mm, 49.5 mm], [11.25 mm, 66 mm], [12.3 mm, 66 mm], [12.9 mm, 64.2 mm], [12.9 mm, 50.1 mm], [9.2 mm, 42.3 mm], [9.2 mm, 4.5 mm], [14 mm, -0.3 mm], [14 mm, -3.5 mm], [7.8 mm, -3.5 mm], [7.8 mm, -6.9 mm]]) }
+  tube = revolve(half, axis: y)
+  // Two screws come in from the front, through the film body's wall.
+  sketch tap_plan on xz(3.5 mm) { taps = repeat(circle(d: 2.6 mm), at: [[-11.1 mm, 4.6 mm], [5.4 mm, 10.7 mm]]) }
+  screw_taps = cut(tap_plan, depth: 5.2 mm)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 66 mm, 0], z: [0, 1, 0])
+}

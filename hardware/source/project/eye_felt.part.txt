@@ -1,0 +1,12 @@
+partdown 3
+part "Eyepiece's felt ring" {
+  material "Felt" (density: 0.0003 g/mm3)
+  color "#201f1f"
+  bought
+  designation "Black self-adhesive felt, {felt:mm} mm thick, cut into a strip 4 mm wide and 87 mm long"
+  // why: asked for: stop light leaking in at the eyepiece. This ring lies in the cover's sleeve and rubs on the eyepiece's neck. It is drawn slightly squeezed.
+  param felt: length = 1 mm in 0.8..1.5 mm "Thickness of the felt"
+  sketch ring_plan on xz(-73.4 mm) { ring = circle(r: 13.4 mm + felt - 0.1 mm, center: [-28.81 mm, 19.88 mm]) - circle(r: 13.4 mm, center: [-28.81 mm, 19.88 mm]) }
+  ring = extrude(ring_plan, 3.9 mm, down: true)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

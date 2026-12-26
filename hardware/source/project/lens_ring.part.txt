@@ -1,0 +1,35 @@
+partdown 3
+part "Turbine bezel" {
+  material "PETG"
+  color "#d3d7da"
+  made by print(walls: 4, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: asked for: a really cool look. The lens sits in a jet engine's intake: a chrome lip, curved blades and a red floor behind them. It only decorates.
+  param outer_r: length = 37.4 mm in 34..38 mm "Radius of the intake"
+  param base: length = 1.44 mm in 0.96..2.4 mm "Red floor, below the filament change"
+  param blades: count = 26 in 12..36 "Number of blades"
+
+  // The red floor. It shows between the blades, and as a fine line round the outside.
+  sketch floor_plan on xy { ring = circle(r: outer_r) - circle(r: 21.2 mm) }
+  floor_ring = extrude(floor_plan, base)
+
+  // Curved blades, trimmed to rise from the lens to the lip.
+  sketch blade_plan on xy(base - 0.2 mm) {
+    blade = stroke([23 mm, 0], arc([32.6 mm, 13 mm], through: [29.4 mm, 5.2 mm]), width: 1.7 mm)
+    fan = spin(blade, count: blades)
+  }
+  fan = extrude(blade_plan, 4 mm)
+  sketch slope_plan on xz { above = polygon([[19 mm, 2.5 mm], [23 mm, 2.7 mm], [36 mm, 4.7 mm], [36 mm, 9 mm], [19 mm, 9 mm]]) }
+  slope = cut(slope_plan, axis: y)
+
+  // The bright lip outside, and a low hub ring that leaves room for fingers at the lens.
+  sketch lip_plan on xz { lip = path([outer_r - 0.35 mm, base - 0.3 mm], line([outer_r - 0.35 mm, 2.6 mm]), arc([outer_r - 4.2 mm, 4.1 mm], through: [outer_r - 2 mm, 5.8 mm]), line([outer_r - 4.4 mm, base - 0.3 mm])) }
+  lip = revolve(lip_plan, axis: y)
+  sketch hub_plan on xz { hub = polygon([[21.2 mm, base - 0.3 mm], [24 mm, base - 0.3 mm], [24 mm, 2.8 mm], [23.2 mm, 3.5 mm], [22 mm, 3.5 mm], [21.2 mm, 2.7 mm]]) }
+  hub = revolve(hub_plan, axis: y)
+  color floor_ring.end + floor_ring.sides "#e2452b"
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(floor_ring.start, at: [29 mm, 0])
+}

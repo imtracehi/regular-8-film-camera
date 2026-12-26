@@ -1,0 +1,16 @@
+partdown 3
+part "Pad pull tab" {
+  material "PETG"
+  color "#dd4a30"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // Glued on the pad's two pins. Pull it back to load film.
+  sketch tab_plan on xz(-7.9 mm) { tab = slot(from: [-1.6 mm, 0], to: [7.4 mm, 0], width: 6 mm) }
+  tab = extrude(tab_plan, 2.4 mm, down: true)
+  sketch grip_plan on xz(-10.2 mm) { grip = rect(9 mm, 1.8 mm, center: [2.9 mm, 0], corner: 0.6 mm) }
+  grip = extrude(grip_plan, 3.6 mm, down: true)
+  sketch pin_plan on xz(-7.8 mm) { pins = repeat(circle(d: 2.15 mm), at: [[-1.6 mm, 0], [7.4 mm, 0]]) }
+  pin_holes = cut(pin_plan, depth: 1.9 mm)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(tab.start, at: [0, 0])
+}

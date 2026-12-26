@@ -1,0 +1,15 @@
+partdown 3
+part "Film in the gate" {
+  material "Film" (density: 0.0014 g/mm3)
+  color "#7a5a3c"
+  bought
+  designation "25 ft roll of Double 8 (Regular 8) film"
+  // rough: the film's path as threaded, drawn rigid. The real film flexes between the rollers.
+  sketch path_plan on yz(-5.23 mm) {
+    path = stroke([31.5 mm, 8.05 mm], line([11.6 mm, 18.864 mm]), arc([1.72 mm, 13 mm], center: [8.4 mm, 13 mm], way: ccw), line([0.08 mm, 8.5 mm]), line([0.08 mm, -10.6 mm]), line([1.72 mm, -13 mm]), arc([10 mm, -19.486 mm], center: [8.4 mm, -13 mm], way: ccw), line([40 mm, -17 mm]), width: 0.15 mm)
+  }
+  film = extrude(path_plan, 15.95 mm)
+  sketch hole_plan on xz(0.5 mm) { perfs = repeat(rect(1.83 mm, 1.27 mm), at: row(from: [-3.415 mm, -9.525 mm], to: [-3.415 mm, 5.715 mm], count: 5)) + repeat(rect(1.83 mm, 1.27 mm), at: row(from: [8.905 mm, -9.525 mm], to: [8.905 mm, 5.715 mm], count: 5)) }
+  perforations = cut(hole_plan, depth: 0.9 mm)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

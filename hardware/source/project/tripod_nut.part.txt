@@ -1,0 +1,14 @@
+partdown 3
+part "Tripod T-nut" {
+  material "304 stainless"
+  color "#b9bdc2"
+  bought
+  // rough: its three small prongs are left out. They press into the plastic and stop it turning.
+  designation "T-nut 1/4-20 UNC, 3/4 inch flange, 5/16 inch barrel, steel"
+  sketch barrel_plan on xy { barrel = circle(d: 8 mm) }
+  barrel = extrude(barrel_plan, 7.8 mm, down: true)
+  sketch flange_plan on xy { flange = circle(d: 19.05 mm) }
+  flange = extrude(flange_plan, 1.5 mm, down: true)
+  thread_hole = hole(flange.start, at: [0, 0], d: 5.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

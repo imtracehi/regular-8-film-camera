@@ -1,0 +1,97 @@
+partdown 3
+part "Front housing" {
+  material "PETG"
+  color "#d3d7da"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  use skin = part("shape.part")
+
+  // The round nose of the camera. It prints standing on its flat back, so the bearing and the lens stay true to the film.
+  sketch box_plan on xz(8.8 mm) { outline = rect(120 mm, 128 mm, center: [-5 mm, 0.5 mm]) }
+  box = extrude(box_plan, 8.5 mm)
+  // Room for the belt, the shutter's bearing and the optics block, all fitted from the front.
+  sketch room_front on xz(17.3 mm) { rim = spline(plot(t, from: 0, to: 345, count: 24, at: [44.4 * cos(t * 1 deg) * (0.45 + 0.55 / sqrt(sqrt(cos(t * 1 deg) * cos(t * 1 deg) * cos(t * 1 deg) * cos(t * 1 deg) + sin(t * 1 deg) * sin(t * 1 deg) * sin(t * 1 deg) * sin(t * 1 deg)))) * 1 mm, -2.3 mm + 56.4 * sin(t * 1 deg) * (0.45 + 0.55 / sqrt(sqrt(cos(t * 1 deg) * cos(t * 1 deg) * cos(t * 1 deg) * cos(t * 1 deg) + sin(t * 1 deg) * sin(t * 1 deg) * sin(t * 1 deg) * sin(t * 1 deg)))) * 1 mm])) }
+  sketch room_back on xz(10.6 mm) { rim = spline(plot(t, from: 0, to: 345, count: 24, at: [46 * cos(t * 1 deg) * (0.40 + 0.6 / sqrt(sqrt(cos(t * 1 deg) * cos(t * 1 deg) * cos(t * 1 deg) * cos(t * 1 deg) + sin(t * 1 deg) * sin(t * 1 deg) * sin(t * 1 deg) * sin(t * 1 deg)))) * 1 mm, -3 mm + 57 * sin(t * 1 deg) * (0.40 + 0.6 / sqrt(sqrt(cos(t * 1 deg) * cos(t * 1 deg) * cos(t * 1 deg) * cos(t * 1 deg) + sin(t * 1 deg) * sin(t * 1 deg) * sin(t * 1 deg) * sin(t * 1 deg)))) * 1 mm])) }
+  room = cut(loft: [room_front, room_back])
+  trim = cut(import: skin, outside: true)
+
+  // Three bright rings run round the nose, like a jukebox's trim. They're cut before the cowl goes on.
+  use ring_a = part("streamline.part", ring_y: -10.9 mm, wide: 1.1 mm)
+  use ring_b = part("streamline.part", ring_y: -13.1 mm, wide: 1.1 mm)
+  use ring_c = part("streamline.part", ring_y: -15.3 mm, wide: 1.1 mm)
+  ring_cut_a = cut(import: ring_a)
+  ring_cut_b = cut(import: ring_b)
+  ring_cut_c = cut(import: ring_c)
+  // A round hub leads the air, and the eye, up to the battery. Its front is the film light. It reaches out over the front plate, which slips on beneath it.
+  param light_seam: length = 20.8 mm in 20.6..22 mm "Where the hub ends and the light begins"
+  use hub_shape = part("cowl.part")
+  hub = import(hub_shape)
+  hub_end = cut(above: xz(light_seam))
+  sketch under_plan on xz(37.3 mm) { under = rect(70 mm, 20 mm, center: [0, 47.4 mm]) }
+  hub_under = cut(under_plan, depth: 20 mm)
+  streaks = cut(import: "streaks.part")
+  // A room behind the light's panel. The heat rises here, and out through the slits. It is open to the front, so it prints with no supports. The hub's back is closed, and the battery mount stands behind it.
+  sketch window_plan on xz(24.4 mm) { window = polygon([[-20.6 mm, 61 mm], [20.6 mm, 61 mm], [20.6 mm, 82.4 mm], [18.6 mm, 84.4 mm], [-18.6 mm, 84.4 mm], [-20.6 mm, 82.4 mm]]) }
+  light_room = cut(window_plan, depth: 11 mm)
+
+  // Two low corners stand up inside the light's lens and hold it in line with the hub.
+  light_lip = import("light_lip.part")
+  // One screw comes in from behind, over the battery mount, and pulls the light against the hub. The battery hides it.
+  param light_screw_z: length = 88.1 mm in 88..88.6 mm "Height of the light's screw"
+  sketch light_bore_plan on xz(14 mm) { bore = circle(d: 6 mm, center: [0, light_screw_z]) }
+  light_bore = cut(light_bore_plan, depth: 6 mm)
+  sketch light_hole_plan on xz(21.5 mm) { hole = circle(d: 3.4 mm, center: [0, light_screw_z]) }
+  light_hole = cut(light_hole_plan, depth: 8 mm)
+  // why: the light turns some of its power into heat. The warm air behind it leaves through these slits, hidden in the streaks.
+  sketch vent_plan on xy(100 mm) { slits = repeat(rect(1.7 mm, 3.2 mm, center: [0, 1.6 mm - light_seam]), at: [[-16.5 mm, 0], [-11 mm, 0], [-5.5 mm, 0], [5.5 mm, 0], [11 mm, 0], [16.5 mm, 0]]) }
+  vents = cut(vent_plan, depth: 16.5 mm)
+  // The light's two wires go through this tunnel inside the hub, and out at the housing's back.
+  // why: it used to end in the dark room behind the lens, so the film light and daylight from the hub's slits could reach the film through it. Now it never opens into that room.
+  param light_wires: length = 3.2 mm in 3..3.8 mm "Tunnel for the light's wires"
+  light_wire_way = cut(along: spline([[-23 mm, -22 mm, 72.6 mm], [-23.2 mm, -20.8 mm, 71.6 mm], [-24.8 mm, -19.1 mm, 70 mm], [-25.7 mm, -18.1 mm, 67 mm], [-26.2 mm, -17.4 mm, 64 mm], [-26.35 mm, -16.7 mm, 61 mm], [-26.3 mm, -15.4 mm, 57.4 mm], [-26.25 mm, -13 mm, 54.4 mm], [-26.2 mm, -10.4 mm, 52.8 mm], [-26.2 mm, -7.8 mm, 52.3 mm]]), d: light_wires)
+
+  // The shutter's shaft turns in a ball bearing here, and in its twin in the front plate.
+  sketch boss_plan on xz(10.4 mm) { boss = circle(d: 12.4 mm, center: [-3.415 mm, -27 mm]) }
+  bearing_boss = extrude(boss_plan, 1.2 mm)
+  sketch bearing_plan on xz(11.6 mm) { bearing = circle(d: 8.05 mm, center: [-3.415 mm, -27 mm]) }
+  bearing_seat = cut(bearing_plan, depth: 2.55 mm)
+  sketch shaft_plan on xz(11.6 mm) { shaft = circle(d: 6.4 mm, center: [-3.415 mm, -27 mm]) }
+  shaft_hole = cut(shaft_plan, depth: 4 mm)
+  // The motor's shaft comes through here, and its pulley goes on from the front. The groove lets a hex key reach the screw in its hub.
+  sketch motor_plan on xz(10.6 mm) { hole = circle(d: 11.6 mm, center: [-34.74 mm, -11.39 mm]) }
+  motor_hole = cut(motor_plan, depth: 3 mm)
+  sketch key_plan on xz(10.6 mm) { key = slot(from: [-34.74 mm, -11.39 mm], to: [-34.74 mm, 3 mm], width: 3 mm) }
+  key_groove = cut(key_plan, depth: 0.9 mm)
+
+  // The optics block drops into this slanted opening, onto two posts. It carries half of the light up and across to the eyepiece.
+  sketch optics_plan on xz(10.6 mm) { opening = rect(50.8 mm, 15.4 mm, center: [-14.98 mm, 10.34 mm], corner: 1.5 mm, turn: 145.4 deg) }
+  optics_opening = cut(optics_plan, depth: 3 mm)
+  sketch post_plan on xz(10.4 mm) { posts = repeat(circle(d: 7 mm), at: [[-10.21 mm, 20.41 mm], [-26 mm, 4.58 mm]]) - rect(50.8 mm, 15.4 mm, center: [-14.98 mm, 10.34 mm], corner: 1.5 mm, turn: 145.4 deg) }
+  optics_posts = extrude(post_plan, 3.4 mm)
+  sketch post_tap_plan on xz(13.8 mm) { taps = repeat(circle(d: 2.6 mm), at: [[-10.21508 mm, 20.41206 mm], [-26.00125 mm, 4.57549 mm]]) }
+  optics_taps = cut(post_tap_plan)
+
+  // A slot for the sensor that sees the shutter's magnet pass.
+  sketch hall_plan on xz(10.6 mm) { hall = rect(3.3 mm, 4.3 mm, center: [13.6 mm, -27 mm]) }
+  hall_slot = cut(hall_plan, depth: 2 mm)
+
+  // Tubes for the four long screws that clamp the whole front together.
+  sketch tube_plan on xz(10.4 mm) { tubes = repeat(circle(d: 8.4 mm), at: [[-24 mm, 35 mm], [24 mm, 35 mm], [39.3 mm, -25.5 mm], [-39.3 mm, -25.5 mm]]) }
+  screw_tubes = extrude(tube_plan, 6.9 mm)
+  sketch clamp_plan on xz(17.3 mm) { holes = repeat(circle(d: 3.4 mm), at: [[-24 mm, 35 mm], [24 mm, 35 mm], [39.3 mm, -25.5 mm], [-39.3 mm, -25.5 mm]]) }
+  clamp_holes = cut(clamp_plan)
+
+  // The way through for the shutter sensor's three wires. It's no bigger than they need, to keep light out.
+  sketch wire_plan on xz(10.6 mm) { hole = circle(d: 4.4 mm, center: [-41 mm, 6 mm]) }
+  wire_way = cut(wire_plan, depth: 3 mm)
+
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame door_side = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame shutter_line = place(origin: [-3.415 mm, 0, -27 mm], z: [0, 1, 0], x: [0, 0, 1])
+  // The finder's light runs from the lens axis along this frame's x, up and to the right hand side.
+  frame optics_line = place(origin: [0, 0, 0], z: [-0.5679, 0, -0.8231], x: [-0.8231, 0, 0.5679])
+  frame finder_line = place(origin: [-28.81 mm, 0, 19.88 mm], z: [0, 0, 1])
+  frame light_screw = place(origin: [0, -14 mm, light_screw_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(box.start, at: [0, 0])
+}

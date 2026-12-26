@@ -1,0 +1,12 @@
+partdown 3
+part "White nylon screw" {
+  material "Nylon" (density: 0.00114 g/mm3)
+  color "#f4f4f0"
+  bought
+  designation "M3 x 10 mm pan head screw, white nylon"
+  sketch profile on xz { half = polygon([[0, -10 mm], [1.5 mm, -10 mm], [1.5 mm, 0], [2.8 mm, 0], [2.8 mm, 1.4 mm], [2 mm, 2.2 mm], [0, 2.2 mm]]) }
+  screw = revolve(profile, axis: y)
+  sketch slot_plan on xy(2.3 mm) { slots = rect(3.4 mm, 0.7 mm) + rect(0.7 mm, 3.4 mm) }
+  slots = cut(slot_plan, depth: 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

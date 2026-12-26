@@ -1,0 +1,13 @@
+partdown 3
+part "Hub's lip for the light" {
+  material "PETG"
+  // A thin ring, sunk in the hub. Only two low corners of it stand out on the hub's front that fit just inside the light's lens.
+  param tall: length = 0.9 mm in 0.6..1 mm "Height"
+  use core = part("cowl.part", inset: 2.6 mm, floor: 2.6 mm, belly: 0 mm)
+  use outer = part("cowl.part", inset: 1.45 mm, floor: 1.65 mm, belly: 0 mm, from_y: 20 mm)
+  lip = import(outer)
+  front = cut(above: xz(20.8 mm + tall))
+  inside = cut(import: core)
+  sketch middle_plan on xz(30 mm) { middle = rect(44 mm, 60 mm, center: [0, 80 mm]) + rect(70 mm, 42 mm, center: [0, 87 mm]) }
+  middle = cut(middle_plan, depth: 9.2 mm)
+}

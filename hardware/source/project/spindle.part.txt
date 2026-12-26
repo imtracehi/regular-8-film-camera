@@ -1,0 +1,25 @@
+partdown 3
+part "Spool spindle" {
+  material "PETG"
+  color "#dd4a30"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // rough: sized for an 8 mm spool hole. Measure your spool, then set this.
+  param hole_d: length = 8 mm in 7..11 mm "Hole in your film spool"
+  // The take-up spindle presses on the motor's 3 mm D shaft. The supply one turns on the post in the film body.
+  param drive: count = 0 in 0..1 "0 supply, 1 take-up"
+
+  sketch foot_plan on yz { foot = circle(d: 14 mm) }
+  foot = extrude(foot_plan, 1 mm + 2.5 mm * drive)
+  sketch post_plan on yz(0.5 mm) { post = circle(d: hole_d - 0.35 mm) + rect(1.5 mm, hole_d / 2 + 1.5 mm, center: [0, hole_d / 4 + 0.75 mm]) }
+  post = extrude(post_plan, 12.5 mm + 2.5 mm * drive)
+  tip = chamfer(edges(post.end), 0.3 mm)
+  sketch bore_plan on yz(-1 mm) { bore = circle(d: [5.8 mm, 3.1 mm][drive]) }
+  bore = cut(bore_plan)
+  sketch flat_plan on yz { flat = rect(4 mm, 1 mm, center: [0, 1.6 mm + 1.7 mm * (1 - drive)]) }
+  shaft_flat = extrude(flat_plan, 12 mm * drive + 0.5 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame spool = place(origin: [1 mm + 2.5 mm * drive, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [-1, 0, 0])
+}

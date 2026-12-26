@@ -1,0 +1,13 @@
+partdown 3
+part "Main fuse in its holder" {
+  material "Nylon" (density: 0.0012 g/mm3)
+  color "#3a3835"
+  bought
+  designation "Inline fuse holder for 5 x 20 mm fuses, about {d:mm} mm round and {long:mm} mm long, with a 1.25 A slow-blow fuse"
+  // rough: holders differ, so this is a plain round one.
+  param d: length = 12 mm in 10..13 mm "Diameter"
+  param long: length = 40 mm in 34..46 mm "Length"
+  sketch half on xz { half = polygon([[0, 0], [d / 2 - 2 mm, 0], [d / 2, 3 mm], [d / 2, long * 0.55], [d / 2 - 0.6 mm, long * 0.55 + 0.6 mm], [d / 2 - 0.6 mm, long - 3 mm], [d / 2 - 2.4 mm, long], [0, long]]) }
+  holder = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, long / 2], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "Light button" {
+  material "Nylon" (density: 0.0012 g/mm3)
+  color "#f2f0ea"
+  bought
+  designation "12 mm latching push button (PBS-33A type: press on, press off), 2 pins, round, white, 3 A, 12 mm hole, rim at most 18 mm across, at most 24 mm deep behind the panel"
+  mass 3 g
+  // It is drawn switched off, with its cap out. Switched on, the cap stays in a little.
+  // rough: one shop gives 17.6 mm across its widest part. Others are nearer 14 mm.
+  sketch rim_plan on xy { rim = circle(d: 17.6 mm) }
+  rim = extrude(rim_plan, 1.6 mm)
+  sketch cap_plan on xy(1.5 mm) { cap = circle(d: 11 mm) }
+  cap = extrude(cap_plan, 2.2 mm)
+  dome = fillet(edges(cap.end, cap.sides), 0.9 mm)
+  sketch body_plan on xy { body = circle(d: 11.8 mm) }
+  body = extrude(body_plan, 14 mm, down: true)
+  // rough: these are about 18 to 24 mm deep with their two pins, so the room for the deepest one is kept clear.
+  sketch tail_plan on xy(-13.9 mm) { tail = rect(9 mm, 6 mm) }
+  tail = extrude(tail_plan, 10.1 mm, down: true)
+  color rim.sides "#8b8e92"
+  color body.sides + tail.sides + tail.end "#2f2d2b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Compression spring" {
+  material "304 stainless"
+  color "#c4c7cb"
+  bought
+  param od: length = 5 mm in 2..8 mm "Outside diameter"
+  param wire: length = 0.4 mm in 0.2..1 mm "Wire"
+  param long: length = 5 mm in 2..20 mm "Length as fitted"
+  param coils: count = 4 in 2..12 "Coils"
+  designation "Light compression spring, {od:mm} mm outside, about {long:mm} mm long when fitted"
+  coil = tube(along: helix(d: od - wire, pitch: (long - wire) / coils, turns: coils, about: place(origin: [0, 0, wire / 2], z: [0, 0, 1])), d: wire)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

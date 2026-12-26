@@ -1,0 +1,94 @@
+partdown 3
+part "Film gate" {
+  material "PETG"
+  color "#3a3835"
+  made by print(walls: 5, infill: 100, layer: 0.1 mm)
+  or made by machine, material "360 brass"
+
+  // The picture on Regular 8 film: 4.9 x 3.6, centred 5.23 from the film's edge.
+  param picture_w: length = 4.9 mm in 4.5..5.0 mm "Picture width"
+  param picture_h: length = 3.6 mm in 3.3..3.7 mm "Picture height"
+  let film_l = -5.23 mm
+  let film_r = 10.72
+  let perf = -3.415 mm
+
+  // The plate that screws to the body, round the opening for the claw.
+  sketch plate_plan on xz(3.5 mm) { plate = polygon([[-10.2 mm, -41 mm], [16.4 mm, -41 mm], [16.4 mm, 19.8 mm], [-7.7 mm, 19.8 mm], [-7.7 mm, 9.6 mm], [-10.2 mm, 9.6 mm]]) }
+  plate = extrude(plate_plan, 2.2 mm, down: true)
+  // The block that the film runs over. Its polished face is the film plane.
+  sketch block_plan on xz(5.9 mm) { block = rect(16.8 mm, 25 mm, center: [1.4 mm, 0.7 mm]) }
+  block = extrude(block_plan, 5.9 mm, down: true)
+  sketch track_plan on xz(2 mm) { track = rect(19 mm, 24 mm, center: [3.2 mm, 0.2 mm]) }
+  track = extrude(track_plan, 2 mm, down: true)
+
+  // The film curves away gently above and below, so it never meets an edge.
+  sketch entry_plan on yz(2.8 mm) { entry = polygon([[0.2 mm, 10.4 mm], [0.2 mm, 14 mm], [-1.2 mm, 14 mm], [-1.2 mm, 12.8 mm]]) }
+  soft_in = cut(entry_plan, both: true, depth: 24 mm)
+
+  // Only the film's two edges touch: the picture and the middle are cut back.
+  sketch relief_plan on xz(0.15 mm) { relief = rect(11 mm, 28 mm, center: [2.75 mm, 0.7 mm]) }
+  relief = cut(relief_plan, depth: 1 mm)
+
+  // The picture opening, flaring toward the lens so no edge throws a glare.
+  sketch picture_plan on xz(6 mm) { picture = rect(picture_w, picture_h, corner: 0.25 mm) }
+  picture = cut(picture_plan, depth: 7 mm)
+  sketch flare_in on xz(0.75 mm) { flare = rect(picture_w, picture_h) }
+  sketch flare_out on xz(6 mm) { flare = rect(picture_w + 2.6 mm, picture_h + 2.4 mm) }
+  flare = cut(loft: [flare_in, flare_out])
+
+  // The cover over the crank keeps the film off it, and stray light off the film.
+  sketch swing_plan on xz(3.5 mm) { swing = circle(r: 11.8 mm, center: [perf, -27 mm]) }
+  swing_room = cut(swing_plan, depth: 4 mm)
+  sketch cover_plan on xz(3.5 mm) { cover = circle(r: 12.4 mm, center: [perf, -27 mm]) - circle(r: 11.6 mm, center: [perf, -27 mm]) }
+  cover_wall = extrude(cover_plan, 4.5 mm, down: true)
+  sketch lid_plan on xz(-0.2 mm) { lid = circle(r: 12.4 mm, center: [perf, -27 mm]) - circle(r: 5.8 mm, center: [perf, -27 mm]) }
+  cover_lid = extrude(lid_plan, 0.8 mm, down: true)
+  sketch nose_plan on xz(-0.2 mm) { nose = circle(r: 6.7 mm, center: [perf, -27 mm]) - circle(r: 5.8 mm, center: [perf, -27 mm]) }
+  nose = extrude(nose_plan, 5.6 mm, down: true)
+  sketch cap_plan on xz(-5 mm) { cap = circle(r: 6.3 mm, center: [perf, -27 mm]) }
+  nose_cap = extrude(cap_plan, 0.8 mm, down: true)
+
+  // The claw: a groove that keeps its round tip upright, a slot for its steel tooth, and room for its arm.
+  sketch groove_plan on xz(6 mm) { groove = slot(from: [perf, -9.7 mm], to: [perf, -5.4 mm], width: 3.4 mm) + polygon([[perf - 1.7 mm, -9.7 mm], [perf + 1.7 mm, -9.7 mm], [perf + 4.5 mm, -13 mm], [perf - 4.5 mm, -13 mm]]) + rect(9.4 mm, 6 mm, center: [perf, -14.5 mm]) }
+  groove = cut(groove_plan, depth: 5.3 mm)
+  sketch slot_plan on xz(6 mm) { slot = slot(from: [perf, -9.75 mm], to: [perf, -5.6 mm], width: 1.6 mm) }
+  tooth_slot = cut(slot_plan, depth: 7 mm)
+
+  // The fixed guide for the film's edge.
+  sketch edge_plan on xz(1 mm) { edge = rect(1.6 mm, 16 mm, center: [film_l - 0.05 mm - 0.8 mm, 2 mm]) }
+  edge_guide = extrude(edge_plan, 2.0 mm, down: true)
+
+  // The post that carries the pressure pad's bridge, with two screw holes.
+  sketch post_plan on xz(3.5 mm) { post = rect(3.2 mm, 13 mm, center: [-8.6 mm, 0]) }
+  bridge_post = extrude(post_plan, 6.9 mm, down: true)
+  sketch post_tap_plan on xz(0.8 mm) { taps = repeat(circle(d: 1.8 mm), at: [[-8.6 mm, -4.5 mm], [-8.6 mm, 4.5 mm]]) }
+  bridge_taps = cut(post_tap_plan, depth: 5 mm)
+  // A groove for the pad's lip, which guides the film's free edge.
+  sketch lip_plan on xz(1.0 mm) { lip = rect(1.4 mm, 20 mm, center: [11.45 mm, 0]) }
+  lip_groove = cut(lip_plan, depth: 2 mm)
+
+  // Taller seats for the two lower screws, so that all four can be the same length.
+  sketch seat_plan on xz(3.5 mm) { seats = repeat(circle(d: 6.3 mm), at: [[13.2 mm, -20 mm], [13.2 mm, -37.3 mm]]) }
+  screw_seats = extrude(seat_plan, 4.3 mm, down: true)
+
+  sketch screw_plan on xz(3.5 mm) { holes = repeat(circle(d: 3.2 mm), at: [[-5 mm, 17.2 mm], [13 mm, 17.2 mm], [13.2 mm, -20 mm], [13.2 mm, -37.3 mm]]) }
+  screws = cut(screw_plan)
+
+  // Trimmed to sit against the film body's inner wall.
+  trim = cut(below: yz(-10.3 mm))
+
+  // Cut back a little where the shutter's blade sweeps past, 0.8 mm clear.
+  sketch sweep_plan on xz(5.9 mm) { sweep = circle(r: 32.4 mm, center: [perf, -27 mm]) - circle(r: 17.6 mm, center: [perf, -27 mm]) }
+  blade_sweep = cut(sweep_plan, depth: 0.7 mm)
+
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame film_side = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame tooth_path = place(origin: [perf, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame head_a = place(origin: [-5 mm, -1.3 mm, 17.2 mm], z: [0, 1, 0])
+  frame head_b = place(origin: [13 mm, -1.3 mm, 17.2 mm], z: [0, 1, 0])
+  frame head_c = place(origin: [13.2 mm, 0.8 mm, -20 mm], z: [0, 1, 0])
+  frame head_d = place(origin: [13.2 mm, 0.8 mm, -37.3 mm], z: [0, 1, 0])
+  frame bridge_a = place(origin: [-8.6 mm, 7.6 mm, -4.5 mm], z: [0, 1, 0])
+  frame bridge_b = place(origin: [-8.6 mm, 7.6 mm, 4.5 mm], z: [0, 1, 0])
+  frame print_bed = place(origin: [0, -5.9 mm, 0], z: [0, -1, 0])
+}

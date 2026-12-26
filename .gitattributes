@@ -1,0 +1,8 @@
+* text=auto
+*.stl binary
+*.3mf binary
+*.png binary
+*.jpg binary
+*.uf2 binary
+*.step text eol=lf linguist-generated
+hardware/source/** linguist-documentation

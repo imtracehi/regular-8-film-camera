@@ -1,0 +1,29 @@
+partdown 3
+part "Pressure pad" {
+  material "PETG"
+  color "#3a3835"
+  made by print(walls: 4, infill: 100, layer: 0.1 mm)
+  or made by machine, material "360 brass"
+
+  // Light springs press this on the film's two edges, so it lies flat behind the picture.
+  sketch pad_plan on xz(-0.15 mm) { pad = rect(16.5 mm, 18 mm, center: [3.3 mm, -0.4 mm], corner: 0.8 mm) }
+  pad = extrude(pad_plan, 1.7 mm, down: true)
+  sketch relief_plan on xz(0.5 mm) { relief = rect(10.9 mm, 30 mm, center: [2.8 mm, 0]) }
+  relief = cut(relief_plan, depth: 1.0 mm)
+  // A lip that keeps the film's free edge in line.
+  sketch lip_plan on xz(0.6 mm) { lip = rect(0.8 mm, 14 mm, center: [11.25 mm, 0]) }
+  lip = extrude(lip_plan, 2.4 mm, down: true)
+  // The claw's tooth dips through the film into this slot.
+  sketch tooth_plan on xz(0.5 mm) { slot = slot(from: [-3.415 mm, -10.2 mm], to: [-3.415 mm, -5.2 mm], width: 1.8 mm) }
+  tooth_slot = cut(tooth_plan, depth: 4 mm)
+  // Thinner at its foot, to clear the lower roller.
+  sketch foot_plan on yz(2.8 mm) { foot = polygon([[1.1 mm, -10 mm], [1.1 mm, -9 mm], [1.9 mm, -6.9 mm], [3 mm, -6.9 mm], [3 mm, -10 mm]]) }
+  foot = cut(foot_plan, both: true, depth: 30 mm)
+  // Two pins keep it square, and carry the springs.
+  sketch pin_plan on xz(-1.8 mm) { pins = repeat(circle(d: 2.1 mm), at: [[-1.6 mm, 0], [7.4 mm, 0]]) }
+  pins = extrude(pin_plan, 7.6 mm, down: true)
+
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame slide = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0.15 mm, 0], z: [0, -1, 0])
+}

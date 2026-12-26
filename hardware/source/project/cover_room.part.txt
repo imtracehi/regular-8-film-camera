@@ -1,0 +1,16 @@
+partdown 3
+part "Room inside the electronics cover" {
+  material "PETG"
+  // The space that is cut out of the cover. What is left standing here becomes a pad or a thicker wall there.
+  param wall: length = 2.6 mm in 2.2..4 mm "Cover wall"
+  use inner = part("shape.part", inset: wall)
+  room = import(inner)
+  side = cut(above: yz(-13 mm))
+  // Flat floor and roof slabs for the screws, 3.1 thick.
+  floor = cut(below: xy(-60.4 mm))
+  roof = cut(above: xy(54.9 mm))
+  // A flat seat behind the dial.
+  frame dial_a = place(origin: [-32.2 mm, 20 mm, -39.32 mm], z: [-0.934, 0, -0.357], x: [0, -1, 0])
+  sketch seat_a on dial_a { seat = circle(d: 25.4 mm) }
+  dial_pad = cut(seat_a, depth: 19.7 mm, from: -28 mm)
+}

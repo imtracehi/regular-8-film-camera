@@ -1,0 +1,35 @@
+partdown 3
+part "Light panel" {
+  material "PETG"
+  color "#f7f7f3"
+  made by print(walls: 4, infill: 100, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: wanted: the hub as thin as before. Three short pieces of flat LED strip on this thin white panel take the place of two deep lamps.
+  param thick: length = 1 mm in 0.8..1.4 mm "Thickness"
+  param strip: length = 8 mm in 5..8.2 mm "Width of the LED strip"
+  param piece: length = 40 mm in 30..40 mm "Length of each piece"
+  // It has the lens's inner shape, less a quarter millimeter, so it drops into the lens from behind and stays there.
+  use shape = part("cowl.part", inset: 1.55 mm, floor: 1.75 mm, belly: 0 mm, from_y: 20.8 mm)
+  panel = import(shape)
+  front = cut(above: xz(20.8 mm + thick))
+  // Room for the hub's two low corners, and for the lens's screw block.
+  sketch corner_plan on xz(30 mm) { corners = rect(5 mm, 10 mm, center: [-24.3 mm, 61.3 mm]) + rect(5 mm, 10 mm, center: [24.3 mm, 61.3 mm]) + rect(7.5 mm, 10 mm, center: [0, 90.25 mm]) }
+  corner_notches = cut(corner_plan, depth: 12 mm)
+  // The two wires lie in this notch and go straight back into the hub's tunnel.
+  sketch wire_plan on xz(30 mm) { notch = rect(6 mm, 3.4 mm, center: [-24.5 mm, 72 mm], corner: 1.2 mm) }
+  wire_notch = cut(wire_plan, depth: 12 mm)
+  // Fine lines show where the strips go.
+  let low = 58.9 mm
+  let pitch = strip + 0.2 mm
+  // The top piece is a centimeter shorter, since the hub narrows there.
+  let top_low = 76.8 mm
+  let top_piece = piece - 10 mm
+  sketch line_plan on xz(20.8 mm + thick) { lines = repeat(rect(0.5 mm, 2 * pitch, center: [0, low + pitch]), at: [[-piece / 2 - 0.4 mm, 0], [piece / 2 + 0.4 mm, 0]]) + repeat(rect(0.5 mm, strip, center: [0, top_low + strip / 2]), at: [[-top_piece / 2 - 0.4 mm, 0], [top_piece / 2 + 0.4 mm, 0]]) }
+  lines = cut(line_plan, depth: 0.3 mm)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame strip_a = place(origin: [0, -20.8 mm - thick, low + strip / 2], z: [0, -1, 0], x: [1, 0, 0])
+  frame strip_b = place(origin: [0, -20.8 mm - thick, low + strip / 2 + pitch], z: [0, -1, 0], x: [1, 0, 0])
+  frame strip_c = place(origin: [0, -20.8 mm - thick, top_low + strip / 2], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -20.8 mm, 0], z: [0, 1, 0])
+}

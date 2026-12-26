@@ -1,0 +1,32 @@
+partdown 3
+part "Door latch key" {
+  material "PETG"
+  color "#e2452b"
+  made by print(walls: 4, infill: 60, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  // It sits in the door's round well. The disc hides the hole, so light can't get in there.
+  sketch disc_plan on xy { disc = circle(d: 20.6 mm) }
+  disc = extrude(disc_plan, 1.6 mm)
+  // A bar to pinch and turn. Its pointed end shows OPEN or SHUT.
+  sketch bar_plan on xy(1 mm) { bar = round(polygon([[-9.4 mm, -4.2 mm], [5.2 mm, -4.2 mm], [10 mm, 0], [5.2 mm, 4.2 mm], [-9.4 mm, 4.2 mm]]), 0.8 mm) }
+  bar = extrude(bar_plan, 6 mm)
+  soft_top = chamfer(edges(bar.end, bar.sides), 0.6 mm)
+  // The round part turns in the door. The square end drives the hook.
+  sketch shank_plan on xy(0.5 mm) { shank = circle(d: 9 mm) }
+  shank = extrude(shank_plan, 5.7 mm, down: true)
+  sketch square_plan on xy(-5 mm) { square = rect(6 mm, 6 mm, corner: 0.4 mm) }
+  square = extrude(square_plan, 3.4 mm, down: true)
+  // One screw from outside holds the key and the hook together. Its head is sunk out of the way.
+  sketch head_plan on xy(8 mm) { head = circle(d: 6.4 mm) }
+  head_room = cut(head_plan, depth: 4.1 mm)
+  sketch screw_plan on xy(8 mm) { hole = circle(d: 3.3 mm) }
+  screw_hole = cut(screw_plan)
+  sketch sink_plan on xy(3.91 mm) { sink = circle(d: 6.3 mm) }
+  sink = cut(sink_plan, depth: 1.5 mm, draft: 45 deg)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hook = place(origin: [0, 0, -5.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw = place(origin: [0, 0, 3.9 mm], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 7 mm], z: [0, 0, 1])
+}

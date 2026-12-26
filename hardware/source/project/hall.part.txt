@@ -1,0 +1,13 @@
+partdown 3
+part "Shutter position sensor" {
+  material "ABS"
+  color "#2f2d2b"
+  bought
+  designation "Hall switch DRV5023 (any but the FI version, which works backward) or A3144, TO-92"
+  // It lies in its slot, facing the shutter.
+  sketch body_plan on xz(9.1 mm) { body = rect(3 mm, 4 mm, center: [13.6 mm, -27 mm]) }
+  body = extrude(body_plan, 1.7 mm)
+  sketch leg_plan on xz(10.61 mm) { legs = repeat(rect(0.4 mm, 8 mm, center: [13.6 mm, -31.5 mm]), at: [[-1.1 mm, 0], [0, 0], [1.1 mm, 0]]) }
+  legs = extrude(leg_plan, 0.4 mm)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

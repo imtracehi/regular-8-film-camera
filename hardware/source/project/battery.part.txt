@@ -1,0 +1,22 @@
+partdown 3
+part "Sony NP-F battery" {
+  material "Battery" (density: 0.0019 g/mm3)
+  color "#5b5854"
+  bought
+  designation "Sony NP-F550 or any longer-running NP-F (F750, F970), 7.2 V"
+  // why: These were asked for. All share this footprint; only the height changes, 20.6, 38.5 or 60.
+  param height: length = 20.6 mm in 20..60 mm "Battery height"
+  // y runs back from its contacts, and z up from its flat bottom.
+  sketch pack_plan on xy(0.2 mm) { pack = rect(36.6 mm, 70.8 mm, center: [0, 35.4 mm], corner: 1.5 mm) }
+  pack = extrude(pack_plan, 4 mm)
+  // Its two contacts are deep slots in the front end.
+  sketch pin_plan on xz { pins = repeat(rect(2.6 mm, 4.6 mm), at: [[-16.6 mm, 2.2 mm], [16.6 mm, 2.2 mm]]) }
+  sketch top_plan on xy(4.1 mm) { pack = rect(38.4 mm, 70.8 mm, center: [0, 35.4 mm], corner: 2 mm) }
+  top = extrude(top_plan, height - 3.9 mm)
+  soft = fillet(edges(top.end, top.sides), 1.2 mm)
+  pin_slots = cut(pin_plan, depth: 6 mm)
+  sketch label_plan on xy(0.2 mm + height) { words = text("NP-F", height: 8 mm, font: bold, at: [0, 31 mm], align: center) }
+  label = cut(label_plan, depth: 0.3 mm)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame slide = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

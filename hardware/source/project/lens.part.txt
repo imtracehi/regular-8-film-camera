@@ -1,0 +1,28 @@
+partdown 3
+part "Your C-mount lens" {
+  // rough: a mix of metal and glass, so its weight is about right.
+  material "Lens metal" (density: 0.0018 g/mm3)
+  color "#c9cdd1"
+  bought
+  designation "Any C-mount lens. For a normal view use about 10 to 15 mm, for a wide view 5 to 8 mm"
+  // rough: a plain 12.5 mm lens, to show the size. z runs forward from the mount.
+  sketch profile on xz { half = polygon([[0, 0], [15 mm, 0], [15 mm, 4 mm], [17 mm, 5.5 mm], [17 mm, 13 mm], [16.2 mm, 14 mm], [16.2 mm, 18 mm], [18 mm, 19.5 mm], [18 mm, 31 mm], [19.5 mm, 33 mm], [19.5 mm, 42 mm], [17.8 mm, 42 mm], [15.5 mm, 37 mm], [0, 37 mm]]) }
+  barrel = revolve(profile, axis: y)
+  sketch thread_plan on xy(0.1 mm) { thread = circle(d: 24.4 mm) - circle(d: 20.5 mm) }
+  thread = extrude(thread_plan, 3.6 mm, down: true)
+  sketch focus_plan on xy(21 mm) { ring = circle(d: 37.2 mm) - spin(circle(d: 1.7 mm, center: [18.9 mm, 0]), count: 40) }
+  focus_ring = extrude(focus_plan, 8.5 mm)
+  sketch iris_plan on xy(6.5 mm) { ring = circle(d: 35 mm) - spin(circle(d: 1.5 mm, center: [17.8 mm, 0]), count: 44) }
+  iris_ring = extrude(iris_plan, 5.5 mm)
+  sketch glass_plan on xz { glass = path([0, 36 mm], line([14 mm, 36 mm]), line([14 mm, 37 mm]), arc([0, 40 mm], radius: 34 mm, way: ccw)) }
+  glass = revolve(glass_plan, axis: y)
+  // The front rim is black inside, and a red line marks it.
+  sketch rim_plan on xz { rim = polygon([[19.2 mm, 33.6 mm], [19.75 mm, 33.6 mm], [19.75 mm, 34.6 mm], [19.2 mm, 34.6 mm]]) }
+  rim_line = revolve(rim_plan, axis: y)
+  color rim_line "#e2452b"
+  color barrel.near([16.6 mm, 0, 39.5 mm]) + barrel.near([14.5 mm, 0, 37 mm]) "#2a2826"
+  color glass.sides "#7d86c9"
+  color focus_ring.sides "#2f2d2b"
+  color iris_ring.sides "#c4c7cb"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

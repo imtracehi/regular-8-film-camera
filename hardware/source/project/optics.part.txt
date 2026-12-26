@@ -1,0 +1,54 @@
+partdown 3
+part "Optics block" {
+  material "PETG"
+  color "#3a3835"
+  made by print(walls: 4, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: wanted: to look straight through the lens, with no electronics. This block holds the cube, the frosted screen and the mirror, so they line up by themselves. All three drop in from its open front.
+  // Its x runs from the lens axis to the mirror, and its y is the camera's.
+  let film = 12.75 mm
+  let mirror = 35 mm
+  sketch block_plan on xz(7.2 mm) { block = rect(49.2 mm, 14.6 mm, center: [17.9 mm, 0], corner: 1 mm) }
+  block = extrude(block_plan, 9.6 mm)
+  // Two ears that screw to the housing's posts.
+  sketch ear_plan on xz(13.9 mm) { ears = slot(from: [20 mm, -4 mm], to: [20 mm, -11 mm], width: 8.4 mm) + slot(from: [24 mm, 4 mm], to: [24 mm, 11 mm], width: 8.4 mm) }
+  ears = extrude(ear_plan, 2.7 mm)
+
+  // The cube sits at the bottom, on a thin lip. The film sees the lens through it.
+  sketch cube_plan on xz(16.9 mm) { cube = rect(10.3 mm, 10.3 mm) }
+  cube_seat = cut(cube_plan, depth: 9.2 mm)
+  sketch beam_plan on xz(16.9 mm) { beam = circle(d: 8.8 mm) }
+  beam = cut(beam_plan)
+  // Half of the light turns along this channel.
+  sketch channel_plan on xz(16.9 mm) { channel = rect(37 mm, 10 mm, center: [22.5 mm, 0]) }
+  channel = cut(channel_plan, depth: 8.7 mm)
+
+  // A mask the exact size and tilt of the film's picture, right in front of the frosted screen. So the finder shows just what the film gets.
+  sketch mask_plan on yz(12.1 mm) { mask = rect(9 mm, 10.6 mm, center: [-12.3 mm, 0]) }
+  mask = extrude(mask_plan, 0.6 mm)
+  sketch window_plan on yz(12.8 mm) { window = rect(4.9 mm, 3.6 mm, center: [-film, 0], turn: 34.6 deg) }
+  window = cut(window_plan, depth: 0.8 mm)
+  // The slot for the screen. Its frosted face is as far from the cube as the film is.
+  sketch screen_plan on xz(16.9 mm) { screen = rect(1.15 mm, 12.3 mm, center: [film + 0.565 mm, 0]) }
+  screen_slot = cut(screen_plan, depth: 8.5 mm)
+
+  // Two slanted grooves for the mirror, and the way out behind it.
+  sketch groove_plan on xy { groove = polygon([[29.8 mm, -17.95 mm], [39.76 mm, -7.99 mm], [41.033 mm, -9.263 mm], [31.073 mm, -19.223 mm]]) }
+  mirror_grooves = cut(groove_plan, depth: 13.3 mm, both: true)
+  sketch exit_plan on xz(9 mm) { exit = circle(d: 10 mm, center: [mirror, 0]) }
+  exit = cut(exit_plan, depth: 3 mm)
+
+  sketch ear_hole_plan on xz(17 mm) { holes = repeat(circle(d: 3.3 mm), at: [[20 mm, -11 mm], [24 mm, 11 mm]]) }
+  ear_holes = cut(ear_hole_plan)
+  sketch head_well_plan on xz(17 mm) { heads = repeat(circle(d: 6.2 mm), at: [[20 mm, -11 mm], [24 mm, 11 mm]]) }
+  head_wells = cut(head_well_plan, depth: 1.8 mm)
+  // Clear of the spinning shutter's middle.
+  sketch shutter_plan on xz(9 mm) { sweep = circle(r: 20.8 mm, center: [-12.52 mm, 24.16 mm]) }
+  shutter_clearance = cut(shutter_plan, depth: 3 mm)
+
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame ear_a = place(origin: [20 mm, -15.2 mm, -11 mm], z: [0, -1, 0])
+  frame ear_b = place(origin: [24 mm, -15.2 mm, 11 mm], z: [0, -1, 0])
+  frame print_bed = place(origin: [0, -7.2 mm, 0], z: [0, 1, 0])
+}

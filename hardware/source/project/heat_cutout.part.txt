@@ -1,0 +1,15 @@
+partdown 3
+part "Heat cutout for the film motor" {
+  material "Nylon" (density: 0.0016 g/mm3)
+  color "#3a3835"
+  bought
+  designation "KSD9700 thermal switch, 60 °C, normally closed (NC), resets by itself, 5 A, plastic case or in an insulating sleeve, about 21 x {wide:mm} x {thick:mm} mm, 70 mm leads"
+  mass 2 g
+  // why: safety. It opens at about 60 °C, and that cuts the power to the film motor's 24 V converter.
+  // rough: drawn as a plain block. Makers' sizes run from about 20 x 7.6 x 3.7 mm to 20 x 10 x 4.5 mm.
+  param wide: length = 8.2 mm in 7..10 mm "Width"
+  param thick: length = 4 mm in 3..4.8 mm "Thickness"
+  sketch case_plan on xy { case = rect(21 mm, wide, center: [10.5 mm, 0], corner: 1 mm) }
+  case = extrude(case_plan, thick)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

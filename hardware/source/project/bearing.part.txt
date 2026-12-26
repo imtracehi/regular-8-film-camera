@@ -1,0 +1,12 @@
+partdown 3
+part "Claw bearing 6700" {
+  material "304 stainless"
+  color "#b9bdc2"
+  bought
+  designation "Ball bearing 6700 2RS, 10 x 15 x 4 mm"
+  sketch ring_plan on xz(2 mm) { ring = circle(d: 15 mm) - circle(d: 10 mm) }
+  ring = extrude(ring_plan, 4 mm, down: true)
+  sketch seal_plan on xz(2 mm) { seal = circle(d: 13.6 mm) - circle(d: 11.2 mm) }
+  seal = cut(seal_plan, depth: 0.2 mm)
+  frame mid = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+}

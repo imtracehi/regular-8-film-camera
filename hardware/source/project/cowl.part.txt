@@ -1,0 +1,20 @@
+partdown 3
+part "Battery hub" {
+  material "PETG"
+  param inset: length = 0 in 0..3 mm "How far inside the skin"
+  param floor: length = 0 in 0..3 mm "How far above the underside"
+  param belly: length = 0.6 mm in 0..0.6 mm "How far the underside bulges"
+  param from_y: length = 8.8 mm in 8.8..30 mm "Where it starts, in front of the film"
+  // A round nose that leads the air, and the eye, up to the battery. The battery mount stands right behind it.
+  // why: wanted: the hub no thicker than it was before it held a light. Its front stays 32 mm in front of the film. One shape draws the hub, the light's lens and the room inside it.
+  let along = [-8 mm, -12 mm, -15 mm, -18 mm, -20.6 mm, -23 mm, -25.2 mm, -27.1 mm, -28.9 mm, -30.4 mm, -31.5 mm, -32 mm]
+  let rise = [1, 0.996, 0.98, 0.945, 0.895, 0.83, 0.755, 0.665, 0.555, 0.43, 0.31, 0.2]
+  // Its underside climbs toward the tip, so the front plate slips out beneath it.
+  let base = [50 mm, 50 mm, 50 mm, 50 mm, 57 mm, 57.2 mm, 57.6 mm, 58.4 mm, 59.6 mm, 61.2 mm, 62.8 mm, 63.6 mm]
+  let slices = plot(i, from: 0, to: 11, count: 12, at: plot(t, from: 0, to: 360, count: 41, at: [
+    (30 mm * rise[i] - inset) * cos(t * 1 deg) * (0.2 + 0.8 / sqrt(sqrt(cos(t * 1 deg) * cos(t * 1 deg) * cos(t * 1 deg) * cos(t * 1 deg) + sin(t * 1 deg) * sin(t * 1 deg) * sin(t * 1 deg) * sin(t * 1 deg)))),
+    along[i] + inset,
+    base[i] + floor + (64 mm + 34.5 mm * rise[i] - base[i] - floor - inset) * max(sin(t * 1 deg), 0) * (0.2 + 0.8 / sqrt(sqrt(cos(t * 1 deg) * cos(t * 1 deg) * cos(t * 1 deg) * cos(t * 1 deg) + sin(t * 1 deg) * sin(t * 1 deg) * sin(t * 1 deg) * sin(t * 1 deg)))) + belly * min(sin(t * 1 deg), 0)]))
+  cowl = sew([slices])
+  back_end = cut(below: xz(from_y))
+}

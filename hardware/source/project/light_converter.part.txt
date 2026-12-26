@@ -1,0 +1,13 @@
+partdown 3
+part "Light's converter" {
+  material "FR4" (density: 0.0019 g/mm3)
+  color "#26282a"
+  bought
+  designation "12 V step-up converter, fixed output, 13.6 x 8.6 x 2.8 mm (Pololu U3V9F12, item 5585)"
+  // why: it keeps the light just as bright until the battery is empty. It sits in heat-shrink tubing, with a small resettable fuse on its output.
+  sketch block_plan on xy { block = rect(16 mm, 9.8 mm, corner: 1 mm) }
+  block = extrude(block_plan, 4.4 mm)
+  sketch fuse_plan on xy { fuse = rect(8 mm, 5 mm, center: [12 mm, 0], corner: 1 mm) }
+  fuse = extrude(fuse_plan, 3.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

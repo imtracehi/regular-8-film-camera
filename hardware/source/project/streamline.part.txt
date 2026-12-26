@@ -1,0 +1,12 @@
+partdown 3
+part "Streamline ring" {
+  material "PETG"
+  // A thin ring round the pebble, cut out of the shells like the lines on a streamlined train.
+  param ring_y: length = 67 mm in -20..76 mm "Behind the film plane"
+  param wide: length = 1.4 mm in 0.8..3 mm "Width"
+  param deep: length = 0.9 mm in 0.4..2 mm "Depth"
+  use core = part("shape.part", inset: deep)
+  sketch slab_plan on xz(-ring_y - wide / 2) { slab = rect(130 mm, 150 mm) }
+  slab = extrude(slab_plan, wide)
+  inside = cut(import: core)
+}

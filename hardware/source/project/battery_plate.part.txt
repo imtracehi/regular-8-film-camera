@@ -1,0 +1,45 @@
+partdown 3
+part "NP-F battery mount" {
+  material "ABS"
+  color "#33312f"
+  bought
+  designation "Dolgin Engineering PL-SON-U battery plate for Sony NP-F (L-series), with red and black wires and four screws"
+  mass 32 g
+  // why: asked for: no plug, and for a mount that is wired from its underside. This one is an open-bottomed shell with bare contacts and two wires. It has no electronics, so it can't drain the battery.
+  // rough: measured off the shops' photos, to about 1 mm. y runs back from the end with the contacts, and z up from its flat rim.
+  param long: length = 88.8 mm in 84..98 mm "Mount length"
+  param wide: length = 55.5 mm in 50..58 mm "Mount width"
+  param tall: length = 17.5 mm in 14..21 mm "Mount height"
+  param screws_wide: length = 43.4 mm in 41..46 mm "Its screws, side to side"
+  param screws_long: length = 69.5 mm in 67..72 mm "Its screws, front to back"
+  let deck = tall - 8 mm
+  sketch rail_plan on xy { rails = rect(wide - 1 mm, long, center: [0, long / 2], corner: 2.6 mm) }
+  rails = extrude(rail_plan, tall - 1.5 mm)
+  sketch cap_plan on xy { cap = rect(wide, 8 mm, center: [0, 4 mm], corner: 1.6 mm) }
+  cap = extrude(cap_plan, tall)
+  // The battery slides on from the back, between two walls, and stops at the contacts.
+  sketch bay_plan on xy(tall - 1.5 mm) { bay = rect(39.5 mm, 100 mm, center: [0, 57.7 mm]) }
+  bay = cut(bay_plan, depth: tall - 1.5 mm - deck)
+  soft = chamfer(edges(cap.end, cap.sides), 0.9 mm)
+  // Its bottom is open. The wires run and bend in here, and nothing can crush them.
+  sketch room_plan on xy(deck - 2 mm) { room = rect(wide - 5 mm, long - 4 mm, center: [0, long / 2], corner: 1.6 mm) }
+  room = cut(room_plan, depth: deck)
+  sketch side_room_plan on xy(tall - 3.5 mm) { rooms = repeat(rect(5.6 mm, long - 4 mm, center: [0, long / 2]), at: [[-22.4 mm, 0], [22.4 mm, 0]]) + rect(wide - 5 mm, 4 mm, center: [0, 4 mm]) }
+  side_rooms = cut(side_room_plan, depth: tall)
+  // Four corner posts with brass threads.
+  sketch post_plan on xy { posts = repeat(circle(d: 6.8 mm), at: [[-screws_wide / 2, 10.5 mm], [screws_wide / 2, 10.5 mm], [-screws_wide / 2, 10.5 mm + screws_long], [screws_wide / 2, 10.5 mm + screws_long]]) }
+  posts = extrude(post_plan, deck)
+  sketch thread_plan on xy(7 mm) { threads = repeat(circle(d: 2.5 mm), at: [[-screws_wide / 2, 10.5 mm], [screws_wide / 2, 10.5 mm], [-screws_wide / 2, 10.5 mm + screws_long], [screws_wide / 2, 10.5 mm + screws_long]]) }
+  threads = cut(thread_plan, depth: 8 mm)
+  // Its two contacts, each on a metal tag inside that carries a wire. Plus is on the electronics side.
+  sketch contact_plan on xz(-6 mm) { contacts = repeat(circle(d: 1.8 mm), at: [[-16.6 mm, deck + 2.6 mm], [16.6 mm, deck + 2.6 mm]]) }
+  contacts = extrude(contact_plan, 6.7 mm, down: true)
+  sketch tag_plan on xy(deck - 1.9 mm) { tags = repeat(rect(4 mm, 9 mm), at: [[-16.6 mm, 14 mm], [16.6 mm, 14 mm]]) }
+  tags = extrude(tag_plan, 1 mm, down: true)
+  // The sprung catch, drawn pressed in, as when a battery slides over it, and the arrow that shows the way.
+  sketch catch_plan on xy(deck) { slits = rect(14 mm, 26 mm, center: [0, long - 14 mm]) - rect(12.6 mm, 27 mm, center: [0, long - 15.2 mm]) + polygon([[0, 44 mm], [4 mm, 51 mm], [1.6 mm, 51 mm], [1.6 mm, 57 mm], [-1.6 mm, 57 mm], [-1.6 mm, 51 mm], [-4 mm, 51 mm]]) }
+  catch = cut(catch_plan, depth: 0.6 mm)
+  color contacts.end + contacts.sides + tags.end + tags.sides + threads.walls "#d8b24a"
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame slide = place(origin: [0, 8.2 mm, deck], z: [0, 1, 0], x: [1, 0, 0])
+}

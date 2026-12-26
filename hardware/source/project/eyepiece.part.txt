@@ -1,0 +1,19 @@
+partdown 3
+part "Eyepiece" {
+  material "PETG"
+  color "#3a3835"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // It pushes into the finder tube from behind. Slide it in or out until the frosted screen looks sharp to your eye.
+  // why: this long, smooth neck slides through a felt ring in the cover, so no light gets in round it at any focus.
+  let neck_r = 13.4 mm
+  sketch half on xy { half = polygon([[9.8 mm, 52.5 mm], [9.8 mm, 75.1 mm], [11.4 mm, 77.3 mm], [11.4 mm, 78.3 mm], [12.65 mm, 78.3 mm], [12.65 mm, 97 mm], [15 mm, 97 mm], [15 mm, 79.5 mm], [neck_r, 77.9 mm], [neck_r, 68.4 mm], [12 mm, 67 mm], [11.12 mm, 67 mm], [11.12 mm, 52.5 mm]]) }
+  barrel = revolve(half, axis: y)
+  // Four narrow ribs grip the tube lightly.
+  sketch rib_plan on xz(-66.5 mm) { ribs = spin(circle(d: 0.9 mm, center: [10.85 mm, 0]), count: 4) }
+  ribs = extrude(rib_plan, 13 mm)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame eye = place(origin: [0, 97 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 97 mm, 0], z: [0, 1, 0])
+}

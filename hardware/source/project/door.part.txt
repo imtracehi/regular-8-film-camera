@@ -1,0 +1,100 @@
+partdown 3
+part "Film door" {
+  material "PETG"
+  color "#3faea3"
+  made by print(walls: 4, infill: 12, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+
+  use skin = part("shape.part")
+  use under_skin = part("shape.part", inset: 1.5 mm)
+  // why: asked for: a latching door in place of thumb screws. It swings on a hinge at the back, and one turn of a key locks it at the front.
+  param latch_y: length = 17.5 mm in 17..19 mm "Latch key behind the film plane"
+
+  // A block with the film-path drawing cut deep. The next lines give it the pebble's skin and fill the cuts to 1.5 mm.
+  sketch panel_plan on yz(19 mm) { side = rect(90 mm, 128 mm, center: [41.7 mm, 0.5 mm]) }
+  panel = extrude(panel_plan, 40 mm)
+  // why: two big reels make the figure 8 of 8 mm film. Their windows swirl like the blades round the lens, and the band between them is the film's way past the key.
+  let hub_a = [44 mm, 28 mm]
+  let hub_b = [44 mm, -29 mm]
+  sketch path_plan on yz(60 mm) {
+    spoke = stroke([4 mm, 0], arc([17 mm, 10 mm], through: [12.2 mm, 3.4 mm]), width: 3 mm)
+    windows = round(circle(r: 15.9 mm) - circle(r: 6.4 mm) - spin(spoke, count: 6), 1.1 mm)
+    reel = windows + circle(r: 19.6 mm) - (circle(r: 18 mm) - windows) + circle(r: 2.6 mm)
+    reels = move(reel, by: hub_a) + move(reel, by: hub_b)
+    film = stroke([26.4 mm, 24.6 mm], line([9.777 mm, 20.444 mm]), arc([2.2 mm, 10.74 mm], radius: 10 mm, way: ccw), line([2.2 mm, -11.74 mm]), arc([9.777 mm, -21.444 mm], radius: 10 mm, way: ccw), line([26.4 mm, -25.6 mm]), width: 3 mm)
+    // The key's arrow points at one of these.
+    open_word = text("OPEN", height: 3.2 mm, font: bold, at: [latch_y, 13 mm], align: center)
+    shut_word = text("SHUT", height: 3.2 mm, font: bold, at: [latch_y + 18.5 mm, -1.6 mm], align: center)
+  }
+  path_mark = cut(path_plan, depth: 36 mm)
+  trim = cut(import: skin, outside: true)
+  fill = import(under_skin)
+  color fill "#f4e6c4"
+  // Only the side beyond the film chamber stays.
+  inner_face = cut(below: yz(19 mm))
+  front_edge = cut(above: xz(3.3 mm))
+  // A ring round the tail hides the line where the print changes to cream.
+  use tail_ring = part("streamline.part")
+  tail_line = cut(import: tail_ring)
+  color trim.near([46 mm, 72 mm, 0]) + trim.near([26 mm, 78 mm, -25 mm]) "#f4e6c4"
+  // The flat seat runs on over the door, a little lower, so the door swings out from under the battery deck.
+  sketch seat_plan on yz(19 mm) { seat = polygon([[-3.3 mm, 56 mm], [44 mm, 56 mm], [53 mm, 55.4 mm], [60 mm, 50.5 mm], [68.7 mm, 45 mm], [68.7 mm, 60.5 mm], [-3.3 mm, 60.5 mm]]) }
+  battery_seat = extrude(seat_plan, 4.6 mm)
+  sketch saddle_plan on xy(90 mm) { saddle = rect(12 mm, 90 mm, center: [19 mm, 32 mm]) }
+  saddle = cut(saddle_plan, depth: 29.5 mm)
+
+  // This rim sits inside the film chamber, so light has to turn two corners.
+  sketch rim_plan on yz(19 mm) {
+    outer = path([-3 mm, -55.1 mm], line([44 mm, -55.1 mm]), arc([70.1 mm, -29 mm], radius: 26.1 mm, way: ccw), line([70.1 mm, 28 mm]), arc([44 mm, 54.1 mm], radius: 26.1 mm, way: ccw), line([-3 mm, 54.1 mm]))
+    inner = path([-1.4 mm, -53.5 mm], line([44 mm, -53.5 mm]), arc([68.5 mm, -29 mm], radius: 24.5 mm, way: ccw), line([68.5 mm, 28 mm]), arc([44 mm, 52.5 mm], radius: 24.5 mm, way: ccw), line([-1.4 mm, 52.5 mm]))
+    rim = outer - inner - rect(12 mm, 36 mm, center: [1.6 mm, -39 mm]) - repeat(circle(d: 10 mm), at: [[1.7 mm, 53 mm], [62.7 mm, 47 mm]]) - rect(4 mm, 8 mm, center: [-2 mm, 53.1 mm])
+  }
+  light_rim = extrude(rim_plan, 2.4 mm, down: true)
+
+  // why: asked for: a groove for the door's felt. The felt lies in this groove and stands out only a little, so the door shuts flush and the felt seals all round.
+  param felt: length = 1 mm in 0.8..1.5 mm "Thickness of the felt"
+  // Along the top, round the back and along the bottom, it faces the film body's rim.
+  sketch felt_plan on yz(19 mm + felt * 0.7) {
+    big = path([-3.4 mm, -59.4 mm], line([44 mm, -59.4 mm]), arc([74.4 mm, -29 mm], radius: 30.4 mm, way: ccw), line([74.4 mm, 28 mm]), arc([44 mm, 58.4 mm], radius: 30.4 mm, way: ccw), line([-3.4 mm, 58.4 mm]))
+    small = path([-4 mm, -55.1 mm], line([44 mm, -55.1 mm]), arc([70.1 mm, -29 mm], radius: 26.1 mm, way: ccw), line([70.1 mm, 28 mm]), arc([44 mm, 54.1 mm], radius: 26.1 mm, way: ccw), line([-4 mm, 54.1 mm]))
+    groove = big - small
+  }
+  felt_groove = cut(felt_plan, depth: felt * 0.7)
+  // Along the front it turns the corner and faces the film body's front wall, which stands 0.2 mm off.
+  sketch front_felt_plan on xz(3.3 mm) { groove = rect(4.2 mm, 117.8 mm, center: [21.8 mm, -0.5 mm]) + rect(4.9 mm, 4.3 mm, center: [21.45 mm, 56.25 mm]) + rect(4.9 mm, 4.3 mm, center: [21.45 mm, -57.25 mm]) }
+  front_felt_groove = cut(front_felt_plan, depth: felt * 0.7 - 0.2 mm)
+
+  // Two rings that stop the spools sliding off their spindles. A felt ring on the upper one adds a little drag.
+  sketch ring_plan on yz(19.1 mm) { rings = circle(d: 16 mm, center: [44 mm, 28 mm]) - circle(d: 11 mm, center: [44 mm, 28 mm]) + circle(d: 16 mm, center: [44 mm, -29 mm]) - circle(d: 11 mm, center: [44 mm, -29 mm]) }
+  spool_rings = extrude(ring_plan, 6.1 mm, down: true)
+
+  // The key sits in this round well, level with the skin, so it can't snag.
+  sketch well_plan on yz(60 mm) { well = circle(d: 22 mm, center: [latch_y, 0]) }
+  key_well = cut(well_plan, depth: 18 mm)
+  sketch shank_plan on yz(43 mm) { shank = circle(d: 9.4 mm, center: [latch_y, 0]) }
+  shank_hole = cut(shank_plan, depth: 8 mm)
+  // The hook turns in this slot. It slips in from the front edge, before the door goes on. Two notches give the key its clicks.
+  sketch latch_plan on yz(36.95 mm) {
+    swing = circle(r: 25.5 mm, center: [latch_y, 0]) & rect(46.9 mm, 46.9 mm, center: [latch_y - 19.55 mm, -19.55 mm])
+    round_end = circle(r: 10.9 mm, center: [latch_y, 0])
+    way_in = rect(30 mm, 21.8 mm, center: [latch_y - 15 mm, 0])
+    clicks = repeat(circle(r: 2.15 mm), at: [[latch_y + 9.228 mm, 2.821 mm], [latch_y - 2.821 mm, 9.228 mm]])
+    slot = swing + round_end + way_in + clicks
+  }
+  latch_slot = cut(latch_plan, depth: 8.3 mm)
+
+  // The hinge: one knuckle on the door, between two on the body.
+  sketch hinge_room_plan on xy(24.5 mm) { room = circle(r: 3.95 mm, center: [19 mm, 81 mm]) }
+  hinge_room = cut(hinge_room_plan, depth: 49 mm)
+  sketch knuckle_plan on xy(10.7 mm) { knuckle = circle(d: 6.9 mm, center: [19 mm, 81 mm]) + polygon([[27.9 mm, 76.98 mm], [21.44 mm, 83.44 mm], [19 mm, 81 mm], [21 mm, 75.6 mm], [24 mm, 74 mm], [27.9 mm, 74 mm]]) }
+  hinge_knuckle = extrude(knuckle_plan, 21.4 mm, down: true)
+  sketch pin_plan on xy(12 mm) { pin = circle(d: 3.3 mm, center: [19 mm, 81 mm]) }
+  hinge_hole = cut(pin_plan, depth: 24 mm)
+  color hinge_knuckle "#f4e6c4"
+
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame hinge = place(origin: [19 mm, 81 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame latch = place(origin: [42 mm, latch_y, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame slide = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, -3.3 mm, 0], z: [0, -1, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Record button" {
+  material "Nylon" (density: 0.0012 g/mm3)
+  color "#e2452b"
+  bought
+  designation "12 mm momentary push button (PBS-33B), normally open, round, red, 12 mm hole, at most 24 mm deep behind the panel and 18 mm across"
+  sketch rim_plan on xy { rim = circle(d: 17.5 mm) }
+  rim = extrude(rim_plan, 1.6 mm)
+  sketch cap_plan on xy(1.5 mm) { cap = circle(d: 11.5 mm) }
+  cap = extrude(cap_plan, 2.2 mm)
+  dome = fillet(edges(cap.end, cap.sides), 0.9 mm)
+  sketch body_plan on xy { body = circle(d: 11.8 mm) }
+  body = extrude(body_plan, 14 mm, down: true)
+  // rough: these are 18 to 24 mm deep with their two pins, so the room for the deepest one is kept clear.
+  sketch tail_plan on xy(-13.9 mm) { tail = rect(9 mm, 6 mm) }
+  tail = extrude(tail_plan, 10.1 mm, down: true)
+  color rim.sides "#8b8e92"
+  color body.sides "#2f2d2b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,1717 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "migratedFrom": "1wktpnh=d1b5ps",
+ "physics": 7,
+ "result": "simulated",
+ "about": "Film a kitten, light a scene, run a roll, look through the lens, and see one frame advance",
+ "place": "living_room",
+ "floor": {
+  "z": 0
+ },
+ "design": {
+  "at": [
+   "120 mm",
+   0,
+   "stand_h - body.zmin"
+  ],
+  "turn": [
+   0,
+   0,
+   "-62 deg"
+  ],
+  "fixed": true,
+  "finish": {
+   "eye_lens": "glass",
+   "relay_lens": "glass",
+   "prism": "glass",
+   "mirror": "mirror"
+  },
+  "flexible": [
+   "film",
+   "claw",
+   "tooth",
+   "bearing",
+   "shutter",
+   "shaft",
+   "shutter_pulley",
+   "motor_pulley",
+   "belt",
+   "shutter_bearings",
+   "rollers",
+   "low_arm",
+   "high_arm",
+   "supply_film",
+   "takeup_film",
+   "spools",
+   "supply_spindle",
+   "takeup_spindle",
+   "eyepiece",
+   "eyecup",
+   "eye_lens",
+   "timing_magnet",
+   "latch_hook",
+   "latch_screw",
+   "hinge_pin"
+  ]
+ },
+ "let": {
+  "stand_h": "62 mm",
+  "pitch": "3.81 mm",
+  "roll_frames": "25 ft / 3.81 mm",
+  "full_d": "supply_film.film_d",
+  "core_d": "takeup_film.film_d"
+ },
+ "joints": {
+  "takeup": {
+   "sound": "motor"
+  },
+  "supply": {
+   "sound": "plain"
+  },
+  "film_drive": {
+   "sound": "motor"
+  },
+  "door_swing": {
+   "friction": "0.02 N\u00b7m",
+   "sound": "plain"
+  },
+  "latch": {
+   "friction": "0.05 N\u00b7m",
+   "sound": "ratchet"
+  }
+ },
+ "props": {
+  "stand": {
+   "at": [
+    "120 mm",
+    0,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "-62 deg"
+   ],
+   "fixed": true,
+   "shapes": [
+    {
+     "cylinder": [
+      "46 mm",
+      "7 mm"
+     ],
+     "at": [
+      0,
+      "14 mm",
+      "58.5 mm"
+     ],
+     "color": "#3b3d40",
+     "material": "aluminum"
+    },
+    {
+     "cylinder": [
+      "24 mm",
+      "20 mm"
+     ],
+     "at": [
+      0,
+      "14 mm",
+      "45 mm"
+     ],
+     "color": "#c8552b",
+     "material": "aluminum"
+    },
+    {
+     "tube": [
+      [
+       0,
+       "8 mm",
+       "42 mm"
+      ],
+      [
+       0,
+       "-109 mm",
+       "5 mm"
+      ]
+     ],
+     "d": [
+      "14 mm",
+      "10 mm"
+     ],
+     "color": "#3b3d40",
+     "material": "aluminum"
+    },
+    {
+     "tube": [
+      [
+       "6 mm",
+       "19 mm",
+       "42 mm"
+      ],
+      [
+       "105 mm",
+       "78 mm",
+       "5 mm"
+      ]
+     ],
+     "d": [
+      "14 mm",
+      "10 mm"
+     ],
+     "color": "#3b3d40",
+     "material": "aluminum"
+    },
+    {
+     "tube": [
+      [
+       "-6 mm",
+       "19 mm",
+       "42 mm"
+      ],
+      [
+       "-105 mm",
+       "78 mm",
+       "5 mm"
+      ]
+     ],
+     "d": [
+      "14 mm",
+      "10 mm"
+     ],
+     "color": "#3b3d40",
+     "material": "aluminum"
+    }
+   ]
+  }
+ },
+ "grips": {
+  "button": {
+   "kind": "finger",
+   "at": [
+    0,
+    0,
+    "3.7 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  },
+  "latch_key": {
+   "kind": "edge",
+   "at": [
+    "6 mm",
+    0,
+    "5 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "thumb": [
+    0,
+    1,
+    0
+   ]
+  },
+  "door": {
+   "kind": "edge",
+   "at": [
+    "30 mm",
+    "-3.3 mm",
+    "-34 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "thumb": [
+    1,
+    0,
+    0
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "-6 deg",
+   "9 deg"
+  ],
+  "at": [
+   "-50 mm",
+   0,
+   "165 mm"
+  ],
+  "span": "760 mm"
+ },
+ "scenes": [
+  {
+   "title": "Film the kitten",
+   "duration": "11 s",
+   "expect": [
+    "turns of takeup over 8"
+   ],
+   "inputs": [
+    "30 mm <= body.mount_y + 20 mm <= 40 mm"
+   ],
+   "props": {
+    "yarn": {
+     "model": "yarn",
+     "at": [
+      "-185 mm",
+      "-105 mm",
+      0
+     ]
+    }
+   },
+   "actors": {
+    "kit": {
+     "model": "kitten",
+     "at": [
+      "-560 mm",
+      "160 mm",
+      0
+     ],
+     "facing": "-20 deg"
+    }
+   },
+   "electronics": {
+    "sensors": {
+     "key": {
+      "touch": "button"
+     }
+    },
+    "loop": {
+     "rolling": "(key > 0.5 N) * 1",
+     "run": "run + rolling * 24 * dt / 1 s"
+    },
+    "outputs": [
+     {
+      "motor": "takeup",
+      "speed": "-rolling * 24 * 3.81 / 12 * 57.3 * 1 deg/s",
+      "most": "0.05 N\u00b7m"
+     },
+     {
+      "motor": "supply",
+      "speed": "-rolling * 24 * 3.81 / 23.5 * 57.3 * 1 deg/s",
+      "most": "0.05 N\u00b7m"
+     },
+     {
+      "change": "door",
+      "when": "rolling",
+      "opacity": 0.22
+     },
+     {
+      "change": "latch_key",
+      "when": "rolling",
+      "opacity": 0.22
+     },
+     {
+      "change": "latch_hook",
+      "when": "rolling",
+      "opacity": 0.22
+     },
+     {
+      "change": "latch_screw",
+      "when": "rolling",
+      "opacity": 0.22
+     },
+     {
+      "change": "hinge_pin",
+      "when": "rolling",
+      "opacity": 0.22
+     }
+    ]
+   },
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "9.3 s",
+     "push": "button",
+     "force": [
+      "-2.65 N",
+      "-1.41 N",
+      0
+     ],
+     "button": "Roll film"
+    },
+    {
+     "t": "1.2 s",
+     "for": "2.2 s",
+     "actor": "kit",
+     "to": [
+      "-330 mm",
+      "40 mm",
+      0
+     ],
+     "facing": "-60 deg"
+    },
+    {
+     "t": "3.6 s",
+     "for": "1.1 s",
+     "actor": "kit",
+     "to": [
+      "-300 mm",
+      "-55 mm",
+      0
+     ],
+     "jump": true,
+     "lift": "110 mm",
+     "facing": "-22 deg"
+    },
+    {
+     "t": "4.75 s",
+     "for": "0.3 s",
+     "push": "yarn",
+     "by": "kit.paw_l",
+     "force": [
+      "0.5 N",
+      "0.12 N",
+      0
+     ]
+    },
+    {
+     "t": "5.6 s",
+     "for": "1.1 s",
+     "actor": "kit",
+     "to": [
+      "-340 mm",
+      "60 mm",
+      0
+     ],
+     "jump": true,
+     "lift": "130 mm",
+     "facing": "-10 deg"
+    },
+    {
+     "t": "7.2 s",
+     "for": "1 s",
+     "actor": "kit",
+     "pose": "sit",
+     "look": "lens"
+    }
+   ]
+  },
+  {
+   "title": "Use the light",
+   "duration": "9 s",
+   "expect": [],
+   "inputs": [
+    "65 mm <= body.mount_y + 53 mm <= 70 mm"
+   ],
+   "design": {
+    "at": [
+     "-230 mm",
+     0,
+     "stand_h - body.zmin"
+    ],
+    "turn": [
+     0,
+     0,
+     "77 deg"
+    ],
+    "finish": {
+     "light_lens": "frosted"
+    }
+   },
+   "props": {
+    "stand": {
+     "at": [
+      "-230 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      "77 deg"
+     ]
+    },
+    "bear": {
+     "model": "teddy",
+     "at": [
+      "355 mm",
+      "-135 mm",
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      "-103 deg"
+     ]
+    },
+    "block_a": {
+     "model": "toy_block",
+     "at": [
+      "306 mm",
+      "-278 mm",
+      0
+     ],
+     "color": "#d8452f"
+    },
+    "block_b": {
+     "model": "toy_block",
+     "at": [
+      "361 mm",
+      "-306 mm",
+      0
+     ],
+     "color": "#2f8f86",
+     "turn": [
+      0,
+      0,
+      "25 deg"
+     ]
+    },
+    "block_c": {
+     "model": "toy_block",
+     "at": [
+      "329 mm",
+      "-288 mm",
+      "40 mm"
+     ],
+     "color": "#e7b53c",
+     "turn": [
+      0,
+      0,
+      "40 deg"
+     ]
+    },
+    "apple": {
+     "model": "apple",
+     "at": [
+      "349 mm",
+      "20 mm",
+      0
+     ]
+    }
+   },
+   "camera": {
+    "from": [
+     "2 deg",
+     "10 deg"
+    ],
+    "at": [
+     "80 mm",
+     "-40 mm",
+     "160 mm"
+    ],
+    "span": "820 mm"
+   },
+   "grips": {
+    "light_switch": {
+     "kind": "finger",
+     "at": [
+      0,
+      0,
+      "3.7 mm"
+     ],
+     "from": [
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "electronics": {
+    "sensors": {
+     "key": {
+      "touch": "light_switch"
+     }
+    },
+    "loop": {
+     "lit": "mod(lit + rose(key > 0.5 N), 2)",
+     "rayTraced": "lit > 0"
+    }
+   },
+   "lights": {
+    "film_light": {
+     "on": [
+      "light_strips[0]",
+      "light_strips[1]",
+      "light_strip_top"
+     ],
+     "lm": 77,
+     "kelvin": 6000,
+     "toward": [
+      0,
+      0,
+      1
+     ],
+     "beam": "120 deg"
+    }
+   },
+   "readouts": [
+    {
+     "name": "Estimate, on the bear, half a meter away",
+     "lux": [
+      "301 mm",
+      "-123 mm",
+      "150 mm"
+     ],
+     "toward": [
+      -0.974,
+      0.225,
+      0
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "0.5 s",
+     "push": "light_switch",
+     "force": [
+      "0.64 N",
+      "2.78 N",
+      "-0.93 N"
+     ],
+     "button": "Switch the light on"
+    },
+    {
+     "t": "7.6 s",
+     "for": "0.5 s",
+     "push": "light_switch",
+     "force": [
+      "0.64 N",
+      "2.78 N",
+      "-0.93 N"
+     ],
+     "button": "Switch it off"
+    }
+   ]
+  },
+  {
+   "title": "Run a full roll",
+   "duration": "26 s",
+   "place": "desk",
+   "expect": [
+    "turns of takeup over 40"
+   ],
+   "design": {
+    "turn": [
+     0,
+     0,
+     "-84 deg"
+    ]
+   },
+   "camera": {
+    "from": [
+     0,
+     "10 deg"
+    ],
+    "at": [
+     "140 mm",
+     0,
+     "190 mm"
+    ],
+    "span": "470 mm"
+   },
+   "sliders": [
+    {
+     "name": "Film speed",
+     "id": "fps",
+     "range": [
+      18,
+      30
+     ],
+     "value": 24,
+     "step": 6,
+     "unit": "fps"
+    }
+   ],
+   "electronics": {
+    "sensors": {
+     "key": {
+      "touch": "button"
+     }
+    },
+    "loop": {
+     "rolling": "(key > 0.5 N) * (run < 2000)",
+     "run": "min(run + rolling * fps * 6 * dt / 1 s, 2000)",
+     "part": "run / 2000",
+     "ds": "sqrt(full_d^2 - part * (full_d^2 - core_d^2))",
+     "dt_": "sqrt(core_d^2 + part * (full_d^2 - core_d^2))",
+     "shot": "run / fps"
+    },
+    "outputs": [
+     {
+      "motor": "takeup",
+      "speed": "-rolling * fps * 6 * 3.81 / ((dt_ / 2) / 1 mm) * 57.3 * 1 deg/s",
+      "most": "0.05 N\u00b7m"
+     },
+     {
+      "motor": "supply",
+      "speed": "-rolling * fps * 6 * 3.81 / ((ds / 2) / 1 mm) * 57.3 * 1 deg/s",
+      "most": "0.05 N\u00b7m"
+     },
+     {
+      "change": "supply_film",
+      "scale": [
+       1,
+       "ds / full_d",
+       "ds / full_d"
+      ]
+     },
+     {
+      "change": "takeup_film",
+      "scale": [
+       1,
+       "dt_ / core_d",
+       "dt_ / core_d"
+      ]
+     }
+    ]
+   },
+   "readouts": [
+    {
+     "name": "One side lasts",
+     "text": "{roll_frames / fps:0} s"
+    },
+    {
+     "name": "Frames shot",
+     "signal": "run"
+    },
+    {
+     "name": "Film time (shown 6x fast)",
+     "signal": "shot",
+     "unit": "s"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.4 s",
+     "for": "0.6 s",
+     "drive": "latch",
+     "to": "90 deg",
+     "grip": "latch_key",
+     "button": "Open the door"
+    },
+    {
+     "t": "1.3 s",
+     "for": "1.4 s",
+     "drive": "door_swing",
+     "to": "112 deg",
+     "grip": "door"
+    },
+    {
+     "t": "3.6 s",
+     "for": "20 s",
+     "push": "button",
+     "force": [
+      "-2.98 N",
+      "-0.31 N",
+      0
+     ],
+     "button": "Roll film"
+    },
+    {
+     "t": "3.6 s",
+     "for": "0.6 s",
+     "change": "spools",
+     "opacity": 0.3
+    }
+   ],
+   "inputs": [
+    "supply_film.film_d > takeup_film.film_d"
+   ]
+  },
+  {
+   "title": "Look through",
+   "duration": "7 s",
+   "place": "desk",
+   "expect": [],
+   "inputs": [],
+   "design": {
+    "turn": [
+     0,
+     0,
+     "62 deg"
+    ]
+   },
+   "camera": {
+    "from": [
+     0,
+     "16 deg"
+    ],
+    "at": [
+     "design",
+     "-10 mm",
+     "22 mm",
+     "8 mm"
+    ],
+    "span": "235 mm"
+   },
+   "props": {
+    "light_in": {
+     "on": "housing",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         0,
+         "-60 mm",
+         0
+        ],
+        [
+         0.0,
+         "-36.5 mm",
+         0.0
+        ],
+        [
+         0,
+         "-13 mm",
+         0
+        ]
+       ],
+       "d": [
+        "12 mm",
+        "9 mm",
+        "6 mm"
+       ],
+       "flow": "120 mm/s",
+       "finish": "glow",
+       "color": "#ffd36b",
+       "ghost": true
+      }
+     ]
+    },
+    "light_film": {
+     "on": "housing",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         0,
+         "-12 mm",
+         0
+        ],
+        [
+         0.0,
+         "-6.25 mm",
+         0.0
+        ],
+        [
+         0,
+         "-0.5 mm",
+         0
+        ]
+       ],
+       "d": [
+        "5 mm",
+        "4.5 mm",
+        "4 mm"
+       ],
+       "flow": "120 mm/s",
+       "finish": "glow",
+       "color": "#ffd36b",
+       "ghost": true
+      }
+     ]
+    },
+    "light_side": {
+     "on": "housing",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-2 mm",
+         "-12.75 mm",
+         "1.4 mm"
+        ],
+        [
+         "-15.4 mm",
+         "-12.75 mm",
+         "10.649999999999999 mm"
+        ],
+        [
+         "-28.8 mm",
+         "-12.75 mm",
+         "19.9 mm"
+        ]
+       ],
+       "d": [
+        "5 mm",
+        "5.5 mm",
+        "6 mm"
+       ],
+       "flow": "120 mm/s",
+       "finish": "glow",
+       "color": "#ffd36b",
+       "ghost": true
+      }
+     ]
+    },
+    "light_eye": {
+     "on": "housing",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-28.8 mm",
+         "-11 mm",
+         "19.9 mm"
+        ],
+        [
+         "-28.8 mm",
+         "46.5 mm",
+         "19.9 mm"
+        ],
+        [
+         "-28.8 mm",
+         "104 mm",
+         "19.9 mm"
+        ]
+       ],
+       "d": [
+        "6 mm",
+        "6.5 mm",
+        "7 mm"
+       ],
+       "flow": "120 mm/s",
+       "finish": "glow",
+       "color": "#ffd36b",
+       "ghost": true
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "housing",
+     "opacity": 0.12,
+     "button": "See the light path"
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "front_plate",
+     "opacity": 0.12
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "lens",
+     "opacity": 0.2
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "optics",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "finder",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "eyepiece",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "cover",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "door",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "door_felt",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "body",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "spools",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "supply_film",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "takeup_film",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "supply_spindle",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "takeup_spindle",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "rollers",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "low_arm",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "high_arm",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "arm_spring",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "takeup_shaft",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "shaft",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "shutter_bearings",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "bearing",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "claw",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "tooth",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "hall",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "timing_magnet",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "pad_bridge",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "pad",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "pull_tab",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "pad_springs",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "bridge_screws",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "gate_screws",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "tripod_nut",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "gate",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "front_screws",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "optics_screws",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "motor",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "shutter_pulley",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "motor_pulley",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "belt",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "control",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "fuse",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "switch",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "pot_nut",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "power_switch",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "dial",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "button",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "latch_key",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "latch_hook",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "latch_screw",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "hinge_pin",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "cover_screws",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "battery",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "battery_plate",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "mount_screws",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "wire_felt",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "eye_felt",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "takeup_motor",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "shutter",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "eyecup",
+     "opacity": 0.4
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "lens",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "lens_ring",
+     "opacity": 0.4
+    },
+    {
+     "t": "1.2 s",
+     "for": "0.6 s",
+     "change": "light_in",
+     "opacity": 1
+    },
+    {
+     "t": "1.9 s",
+     "for": "0.5 s",
+     "change": "light_film",
+     "opacity": 1
+    },
+    {
+     "t": "2 s",
+     "for": "0.5 s",
+     "change": "light_side",
+     "opacity": 1
+    },
+    {
+     "t": "2.6 s",
+     "for": "0.6 s",
+     "change": "light_eye",
+     "opacity": 1
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "light_switch",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "light_converter",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "light_frame",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "light_lens",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "light_strips",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "light_strip_top",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "change": "light_screw",
+     "opacity": 0
+    }
+   ]
+  },
+  {
+   "title": "One frame slowed",
+   "duration": "9 s",
+   "place": "desk",
+   "expect": [
+    "joint of film_drive over 355 deg"
+   ],
+   "design": {
+    "turn": [
+     0,
+     0,
+     "-28 deg"
+    ]
+   },
+   "camera": {
+    "from": [
+     0,
+     "6 deg"
+    ],
+    "at": [
+     "design",
+     0,
+     0,
+     "-12 mm"
+    ],
+    "span": "150 mm"
+   },
+   "steps": [
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "housing",
+     "opacity": 0.05,
+     "button": "See inside"
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "belt",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "shutter_pulley",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "motor_pulley",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "mount_screws",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "wire_felt",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "eye_felt",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "tripod_nut",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "button",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "frost",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "mirror",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "relay_lens",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "eyepiece",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "optics_screws",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "optics",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "front_plate",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "lens_ring",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "lens",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "cover",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "door",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "door_felt",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "latch_key",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "latch_hook",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "latch_screw",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "hinge_pin",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "front_screws",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "battery",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "battery_plate",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "control",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "fuse",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "finder",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "eyecup",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "eye_lens",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "cover_screws",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "dial",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "switch",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "pot_nut",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "power_switch",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "takeup_motor",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "body",
+     "opacity": 0.05
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "motor",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "shutter",
+     "opacity": 0.9
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "prism",
+     "opacity": 0.25
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "film",
+     "color": "#d99a4e"
+    },
+    {
+     "t": "1.6 s",
+     "for": "2.6 s",
+     "drive": "film_drive",
+     "to": "180 deg",
+     "button": "Pull one frame"
+    },
+    {
+     "t": "1.6 s",
+     "for": "2.6 s",
+     "change": "film",
+     "shift": [
+      0,
+      0,
+      "-3.81 mm"
+     ]
+    },
+    {
+     "t": "4.8 s",
+     "for": "2.6 s",
+     "drive": "film_drive",
+     "to": "360 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "light_switch",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "light_converter",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "light_frame",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "light_lens",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "light_strips",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "light_strip_top",
+     "opacity": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "light_screw",
+     "opacity": 0
+    }
+   ]
+  }
+ ]
+}

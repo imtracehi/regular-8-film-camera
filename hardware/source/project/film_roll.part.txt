@@ -1,0 +1,11 @@
+partdown 3
+part "Wound film" {
+  material "Film" (density: 0.0014 g/mm3)
+  color "#7a5a3c"
+  bought
+  designation ""
+  param film_d: length = 47 mm in 20..49 mm "Diameter of the wound film"
+  sketch ring_plan on yz(1.05 mm) { ring = circle(d: film_d) - circle(d: 19.1 mm) }
+  ring = extrude(ring_plan, 15.95 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

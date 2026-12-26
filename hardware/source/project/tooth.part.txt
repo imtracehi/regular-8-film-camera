@@ -1,0 +1,11 @@
+partdown 3
+part "Claw tooth, 1 mm steel pin" {
+  material "304 stainless"
+  color "#c9ccd0"
+  bought
+  designation "ISO 2338 dowel pin 1 x 4 mm, steel"
+  sketch pin_plan on xz(0.53 mm) { pin = circle(d: 1 mm) }
+  pin = extrude(pin_plan, 4 mm, down: true)
+  round_end = fillet(edges(pin.back, pin.sides), 0.3 mm)
+  frame mid = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Film spool, 25 ft Double 8" {
+  material "Aluminum" (density: 0.0027 g/mm3)
+  color "#b7bbc0"
+  bought
+  designation "25 ft Double 8 (Regular 8) daylight film spool"
+  // rough: measure your own spool. Only the flange, the width and the 8 mm hole matter to the camera.
+  param flange_d: length = 50.8 mm in 49..52 mm "Flange diameter"
+
+  sketch profile on xz { half = polygon([[0, 4 mm], [19 mm, 4 mm], [19 mm, flange_d / 2], [18 mm, flange_d / 2], [18 mm, 9.5 mm], [1 mm, 9.5 mm], [1 mm, flange_d / 2], [0, flange_d / 2]]) }
+  spool = revolve(profile, axis: x)
+  sketch key_plan on yz { keys = spin(rect(1.9 mm, 6 mm, center: [0, 3 mm]), count: 4) }
+  keys = cut(key_plan)
+  sketch window_plan on yz { windows = spin(slot(from: [15 mm, 0], to: [20 mm, 0], width: 4 mm), count: 3) }
+  windows = cut(window_plan)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

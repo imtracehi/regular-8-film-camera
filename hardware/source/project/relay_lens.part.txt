@@ -1,0 +1,12 @@
+partdown 3
+part "Finder relay lens" {
+  material "Glass" (density: 0.00251 g/mm3)
+  color "#b7d3dc"
+  bought
+  designation "Achromatic lens, 12.5 mm diameter, 20 mm focal length (Edmund Optics 32-309)"
+  // It turns the picture on the screen the right way up, twice as large, inside the finder tube.
+  // rough: its steeper side faces the eye. The curves are worked out from its listed focal lengths and edge.
+  sketch half on xy { half = path([0, -7.3 mm], line([3.2 mm, -7.17 mm]), line([6.25 mm, -6.8 mm]), line([6.25 mm, -2.2 mm]), line([4.6 mm, -1.45 mm]), line([2.6 mm, -0.9 mm]), line([0, -0.65 mm])) }
+  lens = revolve(half, axis: y)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

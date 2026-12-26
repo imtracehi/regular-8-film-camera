@@ -1,0 +1,15 @@
+partdown 3
+part "Shutter belt" {
+  material "Rubber" (density: 0.00125 g/mm3)
+  color "#2f2d2b"
+  bought
+  designation "GT2 timing belt, closed loop, 110 mm long (55 teeth), 6 mm wide"
+  // rough: drawn smooth. The two shafts are 35 mm apart, which suits this belt exactly.
+  let a = [-3.415 mm, -27 mm]
+  let b = [-34.74 mm, -11.39 mm]
+  sketch plan on xz(12.75 mm) {
+    loop = slot(from: a, to: b, width: 14.6 mm) - slot(from: a, to: b, width: 12.5 mm)
+  }
+  loop = extrude(plan, 5.9 mm)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

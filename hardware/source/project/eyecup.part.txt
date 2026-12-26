@@ -1,0 +1,11 @@
+partdown 3
+part "Eyecup" {
+  material "TPU" (density: 0.00121 g/mm3)
+  color "#e2452b"
+  made by print(walls: 3, infill: 15)
+  // Soft: its long neck pushes into the eyepiece, and holds the lens against its seat.
+  sketch profile on xz { half = polygon([[11.4 mm, -14.6 mm], [12.2 mm, -15.2 mm], [12.6 mm, -15.2 mm], [12.6 mm, 0], [15.6 mm, 0], [19.5 mm, 7 mm], [19.5 mm, 8.2 mm], [18 mm, 8.2 mm], [14.4 mm, 1.6 mm], [11.4 mm, 0.6 mm]]) }
+  cup = revolve(profile, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 8.2 mm], z: [0, 0, 1])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "LED strip piece" {
+  material "Polyimide" (density: 0.0016 g/mm3)
+  color "#f3f1ea"
+  bought
+  designation ""
+  // rough: a listed 1.2 mm thick. Its glue is on the back.
+  param piece: length = 40 mm in 30..40 mm "Length"
+  sketch tape_plan on xy { tape = rect(piece, 8 mm) }
+  tape = extrude(tape_plan, 0.4 mm)
+  // One unbroken yellow line of tiny LEDs, so it shows no dots.
+  sketch line_plan on xy(0.4 mm) { line = rect(piece, 3.4 mm, corner: 0.4 mm) }
+  line = extrude(line_plan, 0.8 mm)
+  // Copper pads at both ends: plus on one side, minus on the other.
+  sketch pad_plan on xy(0.4 mm) { pads = repeat(rect(2.2 mm, 1.6 mm), at: [[1.3 mm - piece / 2, 2.9 mm], [1.3 mm - piece / 2, -2.9 mm], [piece / 2 - 1.3 mm, 2.9 mm], [piece / 2 - 1.3 mm, -2.9 mm]]) }
+  pads = extrude(pad_plan, 0.05 mm)
+  color line.end "#f6d54a"
+  color line.sides "#f6d54a"
+  color pads.end "#c98a4b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

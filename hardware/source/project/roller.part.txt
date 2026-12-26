@@ -1,0 +1,13 @@
+partdown 3
+part "Film roller" {
+  material "PETG"
+  color "#3a3835"
+  made by print(walls: 4, infill: 100, layer: 0.12 mm)
+  or made by turn, material "Acetal" (density: 0.00141 g/mm3)
+
+  // Only its raised ends touch the film, never the picture. Its axis is x.
+  sketch profile on xz { half = polygon([[-5.4 mm, 1.65 mm], [10.9 mm, 1.65 mm], [10.9 mm, 6.5 mm], [8.35 mm, 6.5 mm], [7.9 mm, 5.9 mm], [-2.4 mm, 5.9 mm], [-2.85 mm, 6.5 mm], [-5.4 mm, 6.5 mm]]) }
+  roller = revolve(profile, axis: x)
+  frame axle = place(origin: [-5.4 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [-5.4 mm, 0, 0], z: [-1, 0, 0])
+}

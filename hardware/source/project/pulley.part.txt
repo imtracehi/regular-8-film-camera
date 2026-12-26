@@ -1,0 +1,25 @@
+partdown 3
+part "Belt pulley, 20 teeth" {
+  material "PETG"
+  color "#dd4a30"
+  made by print(walls: 5, infill: 100, layer: 0.1 mm)
+  or made by print(process: "SLS"), material "PA12"
+  // why: the motor that is easy to buy has a short shaft, 10 mm. The motor's pulley has a hub that reaches back over it, with its screw there.
+  param hub: count = 0 in 0..1 "0 on the shutter's shaft, 1 on the motor"
+  // Two with the same teeth, so the motor turns once for each frame, and any wobble repeats the same way on every picture.
+  sketch tooth_plan on xz(12.1 mm) { teeth = circle(d: 12.22 mm) - spin(circle(d: 1.25 mm, center: [5.95 mm, 0]), count: 20) }
+  teeth = extrude(tooth_plan, 7.2 mm)
+  sketch flange_plan on xz(12.1 mm) { flange = circle(d: 15 mm) }
+  back_flange = extrude(flange_plan, 0.6 mm)
+  sketch front_plan on xz(18.7 mm) { flange = circle(d: 14.4 mm) }
+  front_flange = extrude(front_plan, 0.6 mm)
+  sketch hub_plan on xz(12.4 mm) { hub = circle(d: 10.4 mm) }
+  hub_ring = extrude(hub_plan, 0.2 mm + 3 mm * hub, down: true)
+  sketch bore_plan on xz(20 mm) { bore = circle(d: 4.05 mm) }
+  bore = cut(bore_plan)
+  // A short grub screw between two teeth locks it to the shaft. It must sit below the belt. On the motor's pulley it is in the hub.
+  frame grub_seat = place(origin: [[5.5 mm, 5 mm][hub], [-15.7 mm, -11 mm][hub], 0], z: [1, 0, 0])
+  grub = hole(grub_seat, at: [0, 0], d: 2.6 mm, depth: 5 mm)
+  frame axle = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+  frame print_bed = place(origin: [0, -19.3 mm, 0], z: [0, -1, 0])
+}

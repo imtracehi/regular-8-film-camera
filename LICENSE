@@ -1,0 +1,23 @@
+Regular 8 film camera
+Copyright 2026 imtracehi
+
+This project is open source and share-alike. You may use, study, change, make
+and sell all of it. If you share or sell a changed version, you must share your
+changes under the same license.
+
+  hardware/   CERN Open Hardware Licence Version 2 - Strongly Reciprocal
+              (CERN-OHL-S-2.0), see hardware/LICENSE
+  firmware/   GNU General Public License, version 3 or later
+              (GPL-3.0-or-later), see firmware/LICENSE
+  docs/ and every other file, pictures included
+              Creative Commons Attribution-ShareAlike 4.0 International
+              (CC-BY-SA-4.0), see docs/LICENSE
+
+A few files in firmware/ come from Raspberry Pi and keep their own BSD 3-Clause
+license. See THIRD_PARTY.md.
+
+Source location, for the hardware license:
+https://github.com/imtracehi/regular-8-film-camera
+
+There is no warranty of any kind. Nobody has built this design yet, and
+building it carries real risks. See docs/safety.md.

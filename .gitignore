@@ -1,0 +1,5 @@
+node_modules/
+build/
+bootrom.mjs
+.DS_Store
+*.log

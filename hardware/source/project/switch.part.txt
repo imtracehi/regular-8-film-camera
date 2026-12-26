@@ -1,0 +1,19 @@
+partdown 3
+part "Speed potentiometer" {
+  material "ABS"
+  color "#4a4744"
+  bought
+  designation "Alpha 9 mm potentiometer, 10 k linear, center notch, M7 bushing, 1/4 inch shaft 15 mm long"
+  mass 6 g
+  // why: a three-way switch this small is hard to buy. The computer reads this in three zones, and its notch clicks at 24 pictures a second.
+  sketch body_plan on xy(-2.6 mm) { body = rect(12 mm, 12 mm, corner: 1 mm) }
+  body = extrude(body_plan, 10 mm, down: true)
+  sketch bush_plan on xy(-2.7 mm) { bush = circle(d: 7 mm) }
+  bush = extrude(bush_plan, 5.1 mm)
+  sketch shaft_plan on xy(2.3 mm) { shaft = circle(d: 6.35 mm) }
+  shaft = extrude(shaft_plan, 10.1 mm)
+  sketch pin_plan on xy(-6 mm) { pins = repeat(rect(1 mm, 5 mm, center: [0, -8 mm]), at: [[-2.5 mm, 0], [0, 0], [2.5 mm, 0]]) }
+  pins = extrude(pin_plan, 0.6 mm)
+  color shaft.sides + shaft.end + pins.sides "#b9bdc2"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

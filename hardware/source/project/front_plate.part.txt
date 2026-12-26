@@ -1,0 +1,51 @@
+partdown 3
+part "Front plate with C-mount" {
+  material "PETG"
+  color "#f4e6c4"
+  made by print(walls: 5, infill: 60, layer: 0.1 mm)
+  or made by machine, material "6061-T6"
+
+  // why: chosen: C-mount lenses. C-mount wants 17.526 mm of air from lens to film. The glass cube on the way adds a third of its own thickness. It's drawn 0.15 short, so thin C-mount shims under the lens can set infinity exactly.
+  param cube: length = 10 mm in 10..10 mm "Beam splitter cube"
+  param shim: length = 0.15 mm in 0..0.4 mm "Room for C-mount shims"
+  let seat = 17.526 mm + cube * (1 - 1 / 1.517) - shim
+  use skin = part("shape.part")
+
+  // The front of the pebble. Its edge rolls back into the housing.
+  sketch plate_plan on xz(17.3 mm) { outline = rect(120 mm, 128 mm, center: [-5 mm, 0.5 mm]) }
+  plate = extrude(plate_plan, 8 mm)
+  trim = cut(import: skin, outside: true)
+  // Room for the belt and the front of its two pulleys.
+  sketch belt_plan on xz(19.6 mm) { room = slot(from: [-3.415 mm, -27 mm], to: [-34.74 mm, -11.39 mm], width: 17 mm) }
+  belt_room = cut(belt_plan, depth: 4 mm)
+
+  // The lens sits in this round well, on the flat ring at its floor.
+  sketch well_plan on xz(30 mm) { well = circle(d: 42 mm) }
+  lens_well = cut(well_plan, depth: 30 mm - seat)
+  // why: 1 inch 32 threads, 0.35 mm wider than a metal one, so that a real lens turns in a printed thread.
+  sketch bore_plan on xz(seat) { bore = circle(d: 24.95 mm) }
+  bore = cut(bore_plan, depth: 8 mm)
+  lens_thread = thread(bore.walls, pitch: 0.79375 mm, from: lens_well.floor)
+
+  // Room for the front corner of the finder's mirror.
+  sketch mirror_plan on xz(18.9 mm) { room = rect(5.6 mm, 14.4 mm, center: [-26.3 mm, 18.15 mm], turn: 145.4 deg) }
+  mirror_room = cut(mirror_plan, depth: 4 mm)
+
+  // The front bearing of the shutter's shaft.
+  sketch bearing_plan on xz(19.5 mm) { bearing = circle(d: 8.05 mm, center: [-3.415 mm, -27 mm]) }
+  bearing_seat = cut(bearing_plan, depth: 2.7 mm, from: -2.7 mm)
+
+  // Four long screws with sunk heads clamp the plate, housing and body.
+  sketch clamp_plan on xz(30 mm) { holes = repeat(circle(d: 3.4 mm), at: [[-24 mm, 35 mm], [24 mm, 35 mm], [39.3 mm, -25.5 mm], [-39.3 mm, -25.5 mm]]) }
+  clamp_holes = cut(clamp_plan)
+  sketch head_plan on xz(30 mm) { heads = repeat(circle(d: 6.6 mm), at: [[-24 mm, 35 mm], [24 mm, 35 mm], [39.3 mm, -25.5 mm], [-39.3 mm, -25.5 mm]]) }
+  head_wells = cut(head_plan, depth: 8.5 mm)
+  head_cones = chamfer(edges(clamp_holes.walls, head_wells.floor), 1.5 mm)
+
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame lens_seat = place(origin: [0, -seat, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame bezel_seat = place(origin: [0, -24.5 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame front_bearing = place(origin: [-3.415 mm, -20.95 mm, -27 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame screws = place(origin: [0, -21.5 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -17.3 mm, 0], z: [0, 1, 0])
+}

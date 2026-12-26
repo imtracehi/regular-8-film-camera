@@ -1,0 +1,119 @@
+partdown 3
+part "Electronics cover" {
+  material "PETG"
+  color "#3faea3"
+  made by print(walls: 4, infill: 25, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+
+  use skin = part("shape.part")
+  use under_skin = part("shape.part", inset: 0.9 mm)
+  use room = part("cover_room.part")
+
+  // A block with the lettering and lines cut deep. The next three lines give it the pebble's skin and fill the cuts to 0.9 mm.
+  sketch block_plan on yz(-60 mm) { box = rect(90 mm, 128 mm, center: [41.7 mm, 0.5 mm]) }
+  block = extrude(block_plan, 46.85 mm)
+  frame side = place(origin: [-60 mm, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  // why: asked for: a 1950s look. An atomic star flies toward the lens and trails three streaks, over the format's name.
+  sketch art_plan on side {
+    star = move(spin(polygon([[0, -1.7 mm], [17 mm, -0.4 mm], [17 mm, 0.4 mm], [0, 1.7 mm]]), count: 2) + spin(turn(polygon([[0, -1.7 mm], [13 mm, -0.4 mm], [13 mm, 0.4 mm], [0, 1.7 mm]]), 90 deg), count: 2) + spin(turn(polygon([[0, -1.7 mm], [11 mm, -0.4 mm], [11 mm, 0.4 mm], [0, 1.7 mm]]), 45 deg), count: 4) + spin(turn(polygon([[0, -1.2 mm], [7.5 mm, -0.4 mm], [7.5 mm, 0.4 mm], [0, 1.2 mm]]), 22.5 deg), count: 8), by: [-17 mm, 22 mm])
+    trail = slot(from: [-31 mm, 28.6 mm], to: [-59 mm, 38 mm], width: 3.6 mm, end_width: 1 mm) + slot(from: [-38 mm, 22 mm], to: [-59 mm, 22 mm], width: 3.6 mm, end_width: 1 mm) + slot(from: [-31 mm, 15.4 mm], to: [-59 mm, 6 mm], width: 3.6 mm, end_width: 1 mm)
+    name = text("R8", height: 12 mm, font: bold, italic: true, at: [-17 mm, -14 mm], align: center)
+    marks = text("18", height: 4 mm, font: bold, at: [-31 mm, -31 mm], align: center) + text("24", height: 4 mm, font: bold, at: [-20 mm, -28.5 mm], align: center) + text("30", height: 4 mm, font: bold, at: [-9 mm, -31 mm], align: center) + text("fps", height: 3.4 mm, font: sans, at: [-41 mm, -44 mm], align: center) + text("light", height: 3.4 mm, font: sans, at: [-31 mm, 42.5 mm], align: center)
+  }
+  art = cut(art_plan, depth: 30 mm)
+  trim = cut(import: skin, outside: true)
+  fill = import(under_skin)
+  color fill "#f4e6c4"
+  // Only the side behind the film chamber stays.
+  inner_edge = cut(above: yz(-13.15 mm))
+  front_edge = cut(above: xz(3.3 mm))
+  foot = cut(below: xy(-63.5 mm))
+  // A ring round the tail hides the line where the print changes to cream.
+  use tail_ring = part("streamline.part")
+  tail_line = cut(import: tail_ring)
+  // The record button stands in a round pod, like a jet's tail light. The pod also keeps it from being pressed by accident.
+  sketch pod_plan on xy(-16 mm) { pod = path([-25.3 mm, 64 mm], line([-22 mm, 64 mm]), line([-22 mm, 76 mm]), arc([-25.3 mm, 80.4 mm], through: [-22.9 mm, 79.3 mm])) }
+  button_pod = revolve(pod_plan, axis: y, at: -33 mm)
+  // why: asked for: a toggle button for the film light, close to the light. It stands in a pod like the record button's, so it isn't pressed by accident.
+  // It stays aqua: it lies below the height where the print changes to cream.
+  frame light_side = place(origin: [-42.4 mm, 10.5 mm, 44 mm], z: [0, -1, 0], x: [0.309, 0, 0.951])
+  sketch light_pod_plan on light_side { pod = path([0, -13 mm], line([12.4 mm, -13 mm]), line([12.4 mm, -1 mm]), arc([9 mm, 3.4 mm], through: [11.5 mm, 2.3 mm]), line([0, 3.4 mm])) }
+  light_pod = revolve(light_pod_plan, axis: y)
+  hollow = cut(import: room)
+
+  // The flat seat under the battery deck, which runs on over the round back.
+  sketch seat_plan on yz(-23.6 mm) { seat = polygon([[-3.3 mm, 56 mm], [44 mm, 56 mm], [53 mm, 55.4 mm], [60 mm, 50.5 mm], [68.7 mm, 45 mm], [68.7 mm, 60.9 mm], [-3.3 mm, 60.9 mm]]) }
+  battery_seat = extrude(seat_plan, 10.45 mm)
+  sketch saddle_plan on xy(90 mm) { saddle = rect(20 mm, 90 mm, center: [-14.2 mm, 32 mm]) }
+  saddle = cut(saddle_plan, depth: 29.1 mm)
+  // why: the battery mount now covers this edge, so it has no screws. This lip hooks up behind a ridge under the battery deck. Slide the cover on 2 mm low, push it up, and its two lower screws hold it there.
+  sketch lip_plan on xz(10 mm) { groove = rect(2.5 mm, 3.2 mm, center: [-16.5 mm, 60.9 mm]) }
+  // It stops short of the back, so no light runs in along it.
+  hook_groove = cut(lip_plan, depth: 76.4 mm)
+  // Room for the body's post, which brings the battery's wires in.
+  sketch post_way_plan on xy(66 mm) { way = polygon([[-12 mm, 2.6 mm], [-20.5 mm, 11.1 mm], [-20.5 mm, 21.4 mm], [-12 mm, 21.4 mm]]) }
+  post_way = cut(post_way_plan, depth: 13 mm)
+
+  // The eyepiece comes out at the back.
+  // why: asked for: stop light leaking in at the eyepiece. A sleeve closes all the way round it, with a groove inside for a felt strip that rubs on the eyepiece. The old hole was wider, and open to the seam on one side.
+  param cuff: length = 2 mm in 1.8..3 mm "Wall of the eyepiece sleeve"
+  param felt: length = 1 mm in 0.8..1.5 mm "Thickness of the felt"
+  // The felt is squeezed a little, so it touches all round.
+  let neck_r = 13.4 mm
+  let groove_r = neck_r + felt - 0.1 mm
+  sketch sleeve_plan on xz(-72.6 mm) { sleeve = circle(r: 13.8 mm + cuff, center: [-28.81 mm, 19.88 mm]) & rect(60 mm, 50 mm, center: [-43.15 mm, 19.88 mm]) }
+  eyepiece_sleeve = extrude(sleeve_plan, 5.4 mm, down: true)
+  // On the outer side the skin slopes away and would end in a knife edge. The sleeve starts further in there, so its wall stays full.
+  sketch cuff_plan on xz(-66.2 mm) { outer = circle(r: 13.8 mm + cuff, center: [-28.81 mm, 19.88 mm]) & rect(30 mm, 50 mm, center: [-49 mm, 19.88 mm])
+    upper = circle(r: 16.8 mm, center: [-28.81 mm, 19.88 mm]) & rect(7 mm, 20 mm, center: [-32 mm, 29.88 mm])
+    cuff = (outer + upper) - circle(r: 13.4 mm, center: [-28.81 mm, 19.88 mm]) }
+  eyepiece_cuff = extrude(cuff_plan, 6.6 mm, down: true)
+  sketch finder_plan on xz(-50 mm) { tube = circle(r: neck_r + 0.4 mm, center: [-28.81 mm, 19.88 mm]) }
+  finder_hole = cut(finder_plan, depth: 40 mm)
+  sketch felt_plan on xz(-73.3 mm) { ring = circle(r: groove_r, center: [-28.81 mm, 19.88 mm]) }
+  felt_groove = cut(felt_plan, depth: 4.1 mm)
+
+  // Two sunk screws go up into the film body's tabs. They also pull the cover's top edge up against the battery deck.
+  sketch low_plan on xy(-59 mm) { holes = repeat(circle(d: 3.4 mm), at: [[-17 mm, 8 mm], [-17 mm, 44 mm]]) }
+  low_screws = cut(low_plan, depth: 6 mm)
+  low_sinks = chamfer(edges(low_screws.walls, foot), 1.4 mm)
+
+  // The speed dial sits in a flat round seat that leans a little down.
+  frame speed_dial = place(origin: [-42.35 mm, 20 mm, -43.2 mm], z: [-0.934, 0, -0.357], x: [0, -1, 0])
+  sketch dial_well on speed_dial { well = circle(d: 24 mm) }
+  dial_well_cut = cut(dial_well, depth: 8 mm, from: -8 mm)
+  sketch dial_plan on speed_dial { hole = circle(d: 7.3 mm) }
+  dial_hole = cut(dial_plan, depth: 6 mm)
+
+  // why: asked for: the record button close to the viewfinder. It sits right under the eyepiece, for the right thumb.
+  frame button_seat = place(origin: [-33 mm, 77 mm, -16 mm], z: [0, 1, 0], x: [1, 0, 0])
+  // rough: the rims of the red ones on sale are about 17.5 mm across, so the seat clears that.
+  sketch button_flat on button_seat { flat = circle(d: 18.6 mm) }
+  button_flat_cut = cut(button_flat, depth: 8 mm, from: -8 mm)
+  sketch button_plan on button_seat { hole = circle(d: 12.2 mm) }
+  button_hole = cut(button_plan, depth: 10 mm)
+
+  // why: safety. A power switch cuts the battery off from everything, so nothing can stay hot unseen. It lies flat in the back, below the record button.
+  // rough: snap-in switches differ a little. Set the opening to yours.
+  param switch_long: length = 13.5 mm in 12.5..14.5 mm "Power switch opening, height"
+  param switch_wide: length = 8.8 mm in 8..9.8 mm "Power switch opening, width"
+  frame power_seat = place(origin: [-27.77 mm, 75.26 mm, -37.7 mm], z: [-0.231, 0.923, -0.3077], x: [-0.0746, 0.2984, 0.9515])
+  sketch power_flat on power_seat { flat = rect(17 mm, 12.4 mm, corner: 1.5 mm) }
+  power_flat_cut = cut(power_flat, depth: 6 mm, from: -6 mm)
+  sketch power_plan on power_seat { opening = rect(switch_long, switch_wide) }
+  power_hole = cut(power_plan, depth: 6 mm)
+
+  // The film light's button. It takes the same hole as the record button.
+  // rough: these buttons' rims differ, from about 14 to 18 mm across, so the seat takes the widest.
+  frame light_seat = place(origin: [-42.4 mm, 10.5 mm, 44 mm], z: [-0.951, 0, 0.309], x: [0.309, 0, 0.951])
+  sketch light_flat on light_seat { flat = circle(d: 18.6 mm) }
+  light_flat_cut = cut(light_flat, depth: 8 mm, from: -8 mm)
+  sketch light_plan on light_seat { hole = circle(d: 12.2 mm) }
+  light_hole = cut(light_plan, depth: 10 mm)
+
+  color trim.near([-46 mm, 72 mm, -30 mm]) + trim.near([-20 mm, 78 mm, -25 mm]) + trim.near([-20 mm, 73 mm, 44 mm]) + button_pod + eyepiece_sleeve + eyepiece_cuff + button_flat_cut + power_flat_cut "#f4e6c4"
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screw_c = place(origin: [-17 mm, 8 mm, -63.5 mm], z: [0, 0, -1])
+  frame screw_d = place(origin: [-17 mm, 44 mm, -63.5 mm], z: [0, 0, -1])
+  frame print_bed = place(origin: [0, -3.3 mm, 0], z: [0, -1, 0])
+}

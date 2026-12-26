@@ -1,0 +1,11 @@
+partdown 3
+part "Focusing screen" {
+  material "Acrylic" (density: 0.00119 g/mm3)
+  color "#e4ecee"
+  bought
+  designation "Ground glass or frosted acrylic, 1 mm thick, cut to 12 x 8.4 mm"
+  // The lens draws its picture on the frosted side, which faces the cube.
+  sketch plan on yz(12.78 mm) { screen = rect(8.4 mm, 12 mm, center: [-12.65 mm, 0]) }
+  screen = extrude(plan, 1 mm)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

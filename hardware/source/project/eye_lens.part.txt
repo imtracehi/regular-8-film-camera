@@ -1,0 +1,11 @@
+partdown 3
+part "Eyepiece lens" {
+  material "Glass" (density: 0.00251 g/mm3)
+  color "#b7d3dc"
+  bought
+  designation "Double-convex lens, 25 mm diameter, 25 mm focal length (Edmund Optics 32-489)"
+  // rough: both sides are alike, so it goes in either way round. The curves are worked out from its listed center and edge.
+  sketch half on xy { half = path([0, 76.25 mm], arc([12.5 mm, 78.8 mm], radius: 31.9 mm, way: ccw), line([12.5 mm, 81.7 mm]), arc([0, 84.25 mm], radius: 31.9 mm, way: ccw)) }
+  lens = revolve(half, axis: y)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Beam splitter cube" {
+  material "Glass" (density: 0.00251 g/mm3)
+  color "#a9cbd6"
+  bought
+  designation "Beam splitter cube 10 x 10 x 10 mm, 50:50, visible light, coated"
+  sketch cube_plan on xz(7.75 mm) { cube = rect(10 mm, 10 mm) }
+  cube = extrude(cube_plan, 10 mm)
+  bevels = chamfer(edges(cube), 0.2 mm)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

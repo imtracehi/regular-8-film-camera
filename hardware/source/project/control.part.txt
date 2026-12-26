@@ -1,0 +1,51 @@
+partdown 3
+part "Camera's circuit board" {
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#2f6b4f"
+  bought
+  designation "Double-sided prototype board, 30 x 70 mm, with the modules soldered on"
+  mass 22 g
+  // why: asked for: parts that are easy to buy. Five small ready-made modules on one standard board take the place of two special boards.
+  // rough: modules are plain blocks at their makers' sizes. The RP2040's crystal sets the film speed. This is the camera's only computer.
+  sketch board_plan on yz(-17.95 mm) { board = rect(70 mm, 30 mm, center: [36.5 mm, -7.3 mm], corner: 1.5 mm) - repeat(circle(d: 2.2 mm), at: [[3.5 mm, -20.3 mm], [69.5 mm, -20.3 mm], [3.5 mm, 5.7 mm], [69.5 mm, 5.7 mm]]) }
+  board = extrude(board_plan, 1.6 mm, down: true)
+  // The driver for the film motor stands on its pins, with its heat sink.
+  sketch film_driver_plan on yz(-19.5 mm) { driver = rect(15.2 mm, 20.3 mm, center: [34.2 mm, -11.6 mm]) }
+  film_driver = extrude(film_driver_plan, 10.5 mm, down: true)
+  // These lie flat in front, where the film motor is close: the take-up motor's driver, then the 5 V and the 24 V converters.
+  sketch takeup_driver_plan on yz(-19.5 mm) { driver = rect(12.7 mm, 20.3 mm, center: [8.4 mm, -7.3 mm]) }
+  takeup_driver = extrude(takeup_driver_plan, 3 mm, down: true)
+  sketch converter_plan on yz(-19.5 mm) { converters = rect(10.2 mm, 12.7 mm, center: [20.6 mm, -15.4 mm]) + rect(8.6 mm, 13.6 mm, center: [20.6 mm, -1.4 mm]) }
+  converters = extrude(converter_plan, 3 mm, down: true)
+  // The computer. Its USB socket is at the board's back edge, easy to reach with the cover off.
+  sketch pico_plan on yz(-19.5 mm) { pico = rect(23.5 mm, 18 mm, center: [59.5 mm, -7 mm], corner: 1 mm) }
+  pico = extrude(pico_plan, 1.2 mm, down: true)
+  sketch usb_plan on yz(-20.6 mm) { usb = rect(7.4 mm, 9 mm, center: [68.3 mm, -7 mm], corner: 1 mm) }
+  usb = extrude(usb_plan, 3.2 mm, down: true)
+  // These two stay low, so the finder tube slides in over them.
+  sketch cap_plan on yz(-19.5 mm) { cap = circle(d: 6.3 mm, center: [30 mm, 2.2 mm]) }
+  cap = extrude(cap_plan, 11.5 mm, down: true)
+  // why: safety. This resistor holds the film motor's driver off unless the program switches it on.
+  sketch resistor_plan on yz(-19.5 mm) { resistor = rect(6.3 mm, 2.4 mm, center: [56.5 mm, 4.6 mm], corner: 0.8 mm) }
+  resistor = extrude(resistor_plan, 2.4 mm, down: true)
+  // These two halve the take-up motor's voltage, so the program can read how fast the lower spool turns. They lie beside the motor's driver.
+  sketch divider_plan on yz(-19.5 mm) { dividers = repeat(rect(6.3 mm, 2.4 mm, corner: 0.8 mm), at: [[9.9 mm, 5.2 mm], [9.9 mm, -19.8 mm]]) }
+  dividers = extrude(divider_plan, 2.4 mm, down: true)
+  // why: safety. This small fuse should cut the take-up motor's supply if it jams. It resets when it cools.
+  sketch ptc_plan on yz(-19.5 mm) { ptc = rect(7.4 mm, 3 mm, center: [38 mm, 1.4 mm], corner: 1 mm) }
+  ptc = extrude(ptc_plan, 9 mm, down: true)
+  // why: safety. This diode lets the 5 V converter feed the computer, but keeps a USB cable from feeding power back into the camera. Its stripe points to the computer.
+  sketch diode_plan on yz(-19.5 mm) { diode = rect(2.7 mm, 5.2 mm, center: [44.8 mm, -4 mm], corner: 0.6 mm) }
+  diode = extrude(diode_plan, 2.7 mm, down: true)
+  color resistor.end "#cdb48a"
+  color dividers.end "#cdb48a"
+  color diode.end "#2a2a2c"
+  color ptc.end "#e0a92e"
+  color film_driver.end "#b9bdc2"
+  color takeup_driver.end "#31517a"
+  color converters.end "#5a4a86"
+  color pico.end "#26282a"
+  color usb.end "#b9bdc2"
+  color cap.end "#b9bdc2"
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Felt round the battery's wires" {
+  material "Felt" (density: 0.0003 g/mm3)
+  color "#201f1f"
+  bought
+  designation "Black self-adhesive felt, 1 mm thick, cut 16 x 16 mm with two small slits"
+  // It lies on the deck, inside the mount's hollow bottom, and closes round the two wires.
+  param wire_d: length = 2.6 mm in 2..3.4 mm "Thickness of each battery wire"
+  sketch pad_plan on xy(65 mm) { pad = rect(16 mm, 16 mm, center: [-16.9 mm, 16 mm], corner: 1 mm) - repeat(circle(d: wire_d), at: [[-16.9 mm, 15.85 mm - wire_d / 2], [-16.9 mm, 16.15 mm + wire_d / 2]]) }
+  pad = extrude(pad_plan, 1 mm)
+  frame cam = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

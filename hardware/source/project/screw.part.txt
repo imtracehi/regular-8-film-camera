@@ -1,0 +1,17 @@
+partdown 3
+part "Countersunk screw" {
+  material "304 stainless"
+  color "#a7abb0"
+  bought
+  param d: length = 3 mm in 2..5 mm "Thread"
+  param long: length = 35 mm in 4..60 mm "Length"
+  param flat: count = 1 in 0..1 "1 sunk head, 0 button head"
+  designation "M{d:mm} x {long:mm} mm countersunk screw, stainless, hex socket"
+  // The origin is on the surface that the head sits in or on. z points out of the head.
+  let h = [d * 0.55, 0 mm][flat]
+  sketch profile on xz { half = polygon([[0, -long], [d / 2, -long], [d / 2, -d / 2 * flat - 0.1 mm], [d * 0.95, -0.1 mm * flat], [[d * 0.95, d * 0.94][flat], h * 0.5], [d * [0.7, 0.9][flat], h + 0.01 mm * flat], [0, h + 0.01 mm * flat]]) }
+  screw = revolve(profile, axis: y)
+  sketch socket_plan on xy(h + 0.5 mm) { socket = ngon(6, across: d * 0.6) }
+  socket = cut(socket_plan, depth: 0.5 mm + d * 0.35)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

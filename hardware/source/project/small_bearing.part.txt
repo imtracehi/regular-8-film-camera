@@ -1,0 +1,13 @@
+partdown 3
+part "Shutter bearing MR84" {
+  material "1018 steel"
+  color "#c4c7cb"
+  bought
+  designation "Ball bearing MR84 2RS or ZZ, 4 x 8 x 3 mm (MR84 also comes 2 mm thick: get two of the same)"
+  param thick: length = 2.5 mm in 2..3 mm "Thickness"
+  sketch plan on xy { ring = circle(d: 8 mm) - circle(d: 4 mm) }
+  ring = extrude(plan, thick, both: true)
+  sketch gap_plan on xy(thick / 2) { gap = circle(d: 6.7 mm) - circle(d: 5.3 mm) }
+  gap = cut(gap_plan, depth: 0.3 mm)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
